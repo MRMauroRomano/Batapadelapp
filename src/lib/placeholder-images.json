@@ -2,9 +2,9 @@
   "placeholderImages": [
     {
       "id": "hero-background",
-      "description": "Padel court with balls in the foreground",
-      "imageUrl": "https://picsum.photos/seed/hero/1920/1080",
-      "imageHint": "padel court night"
+      "description": "Padel balls on a blue court near the net",
+      "imageUrl": "https://picsum.photos/seed/padel-balls-court/1920/1080",
+      "imageHint": "padel balls"
     },
     {
       "id": "user-avatar",
