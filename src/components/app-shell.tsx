@@ -3,23 +3,15 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  Bell,
   CalendarDays,
-  Shield,
+  GalleryHorizontal,
+  Home,
+  Menu,
   Trophy,
-  User,
+  BarChart,
 } from "lucide-react";
-import {
-  SidebarProvider,
-  Sidebar,
-  SidebarHeader,
-  SidebarContent,
-  SidebarFooter,
-  SidebarMenu,
-  SidebarMenuItem,
-  SidebarMenuButton,
-  SidebarInset,
-  SidebarTrigger,
-} from "@/components/ui/sidebar";
+
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   DropdownMenu,
@@ -31,96 +23,119 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Button } from "./ui/button";
+import { Sheet, SheetContent, SheetTrigger } from "./ui/sheet";
 
-const userAvatar = PlaceHolderImages.find(p => p.id === 'user-avatar');
+const userAvatar = PlaceHolderImages.find((p) => p.id === "user-avatar");
+
+const navItems = [
+  { href: "/", label: "Inicio", icon: Home },
+  { href: "/reservar", label: "Reservar", icon: CalendarDays },
+  { href: "/torneos", label: "Torneos", icon: Trophy },
+  { href: "/resultados", label: "Resultados", icon: BarChart },
+  { href: "/galeria", label: "Galería", icon: GalleryHorizontal },
+];
+
+function PadelIcon() {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      className="h-6 w-6"
+    >
+      <path
+        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"
+      />
+      <path
+        d="M13.54 15.82c-1.33 1.13-3.26 1.04-4.46-.22-.96-1.01-.96-2.61 0-3.62l4.46-4.7c.39-.39 1.02-.39 1.41 0s.39 1.02 0 1.41l-4.46 4.7c-.19.2-.19.51 0 .71.39.39 1.02.39 1.41 0l3.05-3.05c.39-.39 1.02-.39 1.41 0s.39 1.02 0 1.41l-3.05 3.05c-.68.68-1.78.75-2.53.18z"
+      />
+    </svg>
+  );
+}
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
 
-  const navItems = [
-    { href: "/", icon: CalendarDays, label: "Canchas", tooltip: "Reservar Cancha" },
-    { href: "/torneos", icon: Trophy, label: "Torneos", tooltip: "Inscripciones" },
-    { href: "/perfil", icon: User, label: "Mi Perfil", tooltip: "Mi Perfil" },
-  ];
-  
-  const adminNavItem = { href: "/admin", icon: Shield, label: "Admin", tooltip: "Administración" };
-
   return (
-    <SidebarProvider>
-      <Sidebar>
-        <SidebarHeader>
-          <div className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-primary-foreground">
-              <Trophy className="h-5 w-5"/>
-            </div>
-            <h1 className="font-headline text-xl font-semibold text-sidebar-foreground">Bata Pádel</h1>
-          </div>
-        </SidebarHeader>
-        <SidebarContent>
-          <SidebarMenu>
-            {navItems.map((item) => (
-              <SidebarMenuItem key={item.label}>
-                <Link href={item.href} passHref legacyBehavior>
-                  <SidebarMenuButton
-                    isActive={pathname === item.href}
-                    tooltip={item.tooltip}
-                  >
-                    <item.icon />
-                    <span>{item.label}</span>
-                  </SidebarMenuButton>
+    <div className="flex min-h-screen w-full flex-col">
+       <header className="sticky top-0 flex h-16 items-center gap-4 border-b bg-background/80 px-4 md:px-6 z-40 backdrop-blur-sm">
+        <nav className="hidden flex-col gap-6 text-lg font-medium md:flex md:flex-row md:items-center md:gap-5 md:text-sm lg:gap-6">
+          <Link
+            href="#"
+            className="flex items-center gap-2 text-lg font-semibold md:text-base"
+          >
+            <PadelIcon />
+            <span className="font-headline">BATA PÁDEL</span>
+          </Link>
+          {navItems.map((item) => (
+             <Link
+                key={item.href}
+                href={item.href}
+                className={`transition-colors hover:text-foreground ${pathname === item.href ? 'text-foreground' : 'text-muted-foreground'}`}
+              >
+                {item.label}
+              </Link>
+          ))}
+        </nav>
+        <Sheet>
+          <SheetTrigger asChild>
+            <Button
+              variant="outline"
+              size="icon"
+              className="shrink-0 md:hidden"
+            >
+              <Menu className="h-5 w-5" />
+              <span className="sr-only">Toggle navigation menu</span>
+            </Button>
+          </SheetTrigger>
+          <SheetContent side="left">
+            <nav className="grid gap-6 text-lg font-medium">
+              <Link
+                href="#"
+                className="flex items-center gap-2 text-lg font-semibold"
+              >
+                <PadelIcon />
+                <span className="sr-only">Bata Padel</span>
+              </Link>
+              {navItems.map((item) => (
+                <Link
+                    key={item.href}
+                    href={item.href}
+                    className={`transition-colors hover:text-foreground ${pathname === item.href ? 'text-foreground' : 'text-muted-foreground'}`}
+                >
+                    {item.label}
                 </Link>
-              </SidebarMenuItem>
-            ))}
-          </SidebarMenu>
-        </SidebarContent>
-        <SidebarFooter>
-            <SidebarMenu>
-                <SidebarMenuItem>
-                    <Link href={adminNavItem.href} passHref legacyBehavior>
-                      <SidebarMenuButton
-                        isActive={pathname === adminNavItem.href}
-                        tooltip={adminNavItem.tooltip}
-                      >
-                        <adminNavItem.icon />
-                        <span>{adminNavItem.label}</span>
-                      </SidebarMenuButton>
-                    </Link>
-                </SidebarMenuItem>
-            </SidebarMenu>
-           <DropdownMenu>
+              ))}
+            </nav>
+          </SheetContent>
+        </Sheet>
+        <div className="flex w-full items-center justify-end gap-4 md:ml-auto md:gap-2 lg:gap-4">
+            <Button variant="ghost" size="icon">
+                <Bell className="h-5 w-5" />
+                <span className="sr-only">Notificaciones</span>
+            </Button>
+          <DropdownMenu>
             <DropdownMenuTrigger asChild>
-                <button className="flex items-center gap-3 w-full p-2 rounded-md text-left hover:bg-sidebar-accent transition-colors">
-                    <Avatar className="h-9 w-9">
-                        <AvatarImage src={userAvatar?.imageUrl} alt="User Avatar" data-ai-hint="person portrait" />
-                        <AvatarFallback>JP</AvatarFallback>
-                    </Avatar>
-                    <div className="flex flex-col text-sm overflow-hidden group-data-[collapsible=icon]:hidden">
-                        <span className="font-semibold truncate text-sidebar-foreground">Juan Pérez</span>
-                        <span className="text-sidebar-foreground/70 text-xs">juan.perez@email.com</span>
-                    </div>
-                </button>
+              <Button variant="secondary" size="icon" className="rounded-full">
+                <Avatar className="h-8 w-8">
+                  <AvatarImage src={userAvatar?.imageUrl} alt="User Avatar" data-ai-hint="person portrait" />
+                  <AvatarFallback>JP</AvatarFallback>
+                </Avatar>
+                <span className="sr-only">Toggle user menu</span>
+              </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent side="top" align="start" className="w-56">
-                <DropdownMenuLabel>Mi Cuenta</DropdownMenuLabel>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem asChild><Link href="/perfil">Perfil</Link></DropdownMenuItem>
-                <DropdownMenuItem>Ajustes</DropdownMenuItem>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem>Cerrar Sesión</DropdownMenuItem>
+            <DropdownMenuContent align="end">
+              <DropdownMenuLabel>Mi Cuenta</DropdownMenuLabel>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem asChild><Link href="/perfil">Perfil</Link></DropdownMenuItem>
+              <DropdownMenuItem>Ajustes</DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem>Cerrar Sesión</DropdownMenuItem>
             </DropdownMenuContent>
-           </DropdownMenu>
-        </SidebarFooter>
-      </Sidebar>
-      <SidebarInset>
-        <header className="flex h-14 items-center gap-4 border-b bg-background/80 backdrop-blur-sm px-4 lg:h-[60px] lg:px-6 sticky top-0 z-30">
-            <SidebarTrigger className="md:hidden" />
-            <div className="flex-1">
-                {/* Header content */}
-            </div>
-            <Button variant="ghost">Contacto</Button>
-        </header>
-        <main className="flex-1 p-4 sm:p-6">{children}</main>
-      </SidebarInset>
-    </SidebarProvider>
+          </DropdownMenu>
+        </div>
+      </header>
+      <main className="flex flex-1 flex-col gap-4 p-0 lg:gap-6 lg:p-0">{children}</main>
+    </div>
   );
 }

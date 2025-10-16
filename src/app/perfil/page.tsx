@@ -35,7 +35,7 @@ const historyReservations = [
 
 export default function PerfilPage() {
   return (
-    <div className="flex flex-col gap-8">
+    <div className="p-4 sm:p-6 flex flex-col gap-8">
       <div className="grid gap-6 md:grid-cols-3">
         <Card className="md:col-span-1 shadow-md rounded-lg">
           <CardHeader className="flex flex-col items-center text-center p-6">

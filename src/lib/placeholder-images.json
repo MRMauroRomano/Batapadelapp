@@ -1,6 +1,12 @@
 {
   "placeholderImages": [
     {
+      "id": "hero-background",
+      "description": "Padel court with balls in the foreground",
+      "imageUrl": "https://picsum.photos/seed/hero/1920/1080",
+      "imageHint": "padel court night"
+    },
+    {
       "id": "user-avatar",
       "description": "User avatar",
       "imageUrl": "https://picsum.photos/seed/user-avatar/100/100",
