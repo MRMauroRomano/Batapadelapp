@@ -23,22 +23,20 @@ function PadelIcon({className}: {className?: string}) {
   );
 }
 
-function SoccerBall({className}: {className?: string}) {
+function PadelBallIcon({className}: {className?: string}) {
     return (
         <svg
             xmlns="http://www.w3.org/2000/svg"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
-            strokeWidth="2"
+            strokeWidth="1.5"
             strokeLinecap="round"
             strokeLinejoin="round"
             className={className || "h-8 w-8 text-primary"}
         >
             <circle cx="12" cy="12" r="10" />
-            <path d="M12 2a10 10 0 0 1 8.66 5H3.34A10 10 0 0 1 12 2z" fill="currentColor" />
-            <path d="M20.66 7A10 10 0 0 1 17 19.39L7 4.61A10 10 0 0 1 20.66 7z" fill="currentColor" />
-            <path d="M3.34 7a10 10 0 0 0 3.66 12.39L17 4.61A10 10 0 0 0 3.34 7z" fill="currentColor"/>
+            <path d="M4.2 16.8c3.3-3.3 8.3-3.3 11.6 0" />
         </svg>
     )
 }
@@ -50,7 +48,7 @@ const facilities = [
         description: "Reserva nuestras canchas de pádel de última generación. Perfectas para partidos amistosos o competitivos."
     },
     {
-        icon: <SoccerBall />,
+        icon: <PadelBallIcon />,
         title: "Fútbol",
         description: "Disfruta de un partido de fútbol 5 en nuestras canchas de césped sintético de alta calidad."
     },
@@ -216,5 +214,3 @@ export default function HomePage() {
     </div>
   );
 }
-
-    
