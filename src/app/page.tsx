@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Trophy, Coffee, Car, AirVent, LifeBuoy, Users, MapPin } from "lucide-react";
+import { ArrowRight, Trophy, Coffee, Car, AirVent, Users, MapPin, Orbit } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 function PadelIcon({className}: {className?: string}) {
@@ -23,26 +23,22 @@ function PadelIcon({className}: {className?: string}) {
   );
 }
 
-function FutbolIcon() {
+function SoccerBall({className}: {className?: string}) {
     return (
         <svg
             xmlns="http://www.w3.org/2000/svg"
-            width="24"
-            height="24"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="h-8 w-8 text-primary"
+            className={className || "h-8 w-8 text-primary"}
         >
-            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" />
-            <path d="m15.6 15.6-2.4-2.4-1.2 1.2-1.2-1.2-2.4 2.4" />
-            <path d="M8.4 15.6l2.4-2.4 1.2 1.2 1.2-1.2 2.4 2.4" />
-            <path d="m12 12-1.2-1.2L12 9.6l1.2 1.2L12 12z" />
-            <path d="M8.4 8.4l2.4 2.4 1.2-1.2 1.2 1.2 2.4-2.4" />
-            <path d="m15.6 8.4-2.4 2.4-1.2-1.2-1.2 1.2-2.4-2.4" />
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 2a10 10 0 0 1 8.66 5H3.34A10 10 0 0 1 12 2z" fill="currentColor" />
+            <path d="M20.66 7A10 10 0 0 1 17 19.39L7 4.61A10 10 0 0 1 20.66 7z" fill="currentColor" />
+            <path d="M3.34 7a10 10 0 0 0 3.66 12.39L17 4.61A10 10 0 0 0 3.34 7z" fill="currentColor"/>
         </svg>
     )
 }
@@ -54,7 +50,7 @@ const facilities = [
         description: "Reserva nuestras canchas de pádel de última generación. Perfectas para partidos amistosos o competitivos."
     },
     {
-        icon: <FutbolIcon />,
+        icon: <SoccerBall />,
         title: "Fútbol",
         description: "Disfruta de un partido de fútbol 5 en nuestras canchas de césped sintético de alta calidad."
     },
@@ -114,6 +110,30 @@ export default function HomePage() {
             </Link>
           </Button>
         </div>
+      </section>
+
+      <section className="py-16 sm:py-24 bg-card">
+          <div className="container mx-auto px-4">
+              <div className="text-center mb-12">
+                  <h2 className="font-headline text-3xl md:text-4xl font-bold tracking-tight">Nuestras Instalaciones</h2>
+                  <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">
+                      Contamos con todo lo necesario para que disfrutes al máximo tu experiencia deportiva.
+                  </p>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                  {facilities.map((facility, index) => (
+                      <div key={index} className="flex items-start gap-4">
+                        <div className="bg-primary/10 p-3 rounded-full flex-shrink-0">
+                          {facility.icon}
+                        </div>
+                        <div>
+                          <h3 className="text-lg font-semibold mb-1">{facility.title}</h3>
+                          <p className="text-muted-foreground text-sm">{facility.description}</p>
+                        </div>
+                      </div>
+                  ))}
+              </div>
+          </div>
       </section>
       
       <section className="py-16 sm:py-24 bg-background">
@@ -196,3 +216,5 @@ export default function HomePage() {
     </div>
   );
 }
+
+    
