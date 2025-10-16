@@ -124,14 +124,14 @@ export default function HomePage() {
                       Contamos con todo lo necesario para que disfrutes al máximo tu experiencia deportiva.
                   </p>
               </div>
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
                   {facilities.map((facility, index) => (
-                      <Card key={index} className="flex flex-col items-center text-center p-4 shadow-md rounded-lg transition-transform transform hover:scale-105">
-                        <div className="bg-primary/10 p-2 rounded-full mb-3">
+                      <Card key={index} className="flex flex-col items-center text-center p-6 shadow-lg rounded-xl transition-transform transform hover:-translate-y-1 bg-card">
+                        <div className="bg-primary/10 p-3 rounded-full mb-4">
                           {facility.icon}
                         </div>
-                        <h3 className="text-base font-semibold mb-1 text-foreground">{facility.title}</h3>
-                        <p className="text-muted-foreground text-xs flex-grow">{facility.description}</p>
+                        <h3 className="text-lg font-semibold mb-2 text-black">{facility.title}</h3>
+                        <p className="text-muted-foreground text-sm flex-grow">{facility.description}</p>
                       </Card>
                   ))}
               </div>
