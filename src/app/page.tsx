@@ -5,45 +5,51 @@ import Link from "next/link";
 import { ArrowRight, Trophy, Coffee, Car, AirVent, Users, MapPin, Orbit } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
-function PadelIcon({className}: {className?: string}) {
+function PadelRacketIcon({className}: {className?: string}) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 24 24"
-      fill="currentColor"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
       className={className || "h-8 w-8 text-primary"}
     >
-      <path
-        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"
-      />
-      <path
-        d="M13.54 15.82c-1.33 1.13-3.26 1.04-4.46-.22-.96-1.01-.96-2.61 0-3.62l4.46-4.7c.39-.39 1.02-.39 1.41 0s.39 1.02 0 1.41l-4.46 4.7c-.19.2-.19.51 0 .71.39.39 1.02.39 1.41 0l3.05-3.05c.39-.39 1.02-.39 1.41 0s.39 1.02 0 1.41l-3.05 3.05c-.68.68-1.78.75-2.53.18z"
-      />
+      <circle cx="12" cy="12" r="7" />
+      <path d="m12 19-8.5 2.5" />
+      <path d="m12 19 8.5 2.5" />
+      <path d="M9 10h6" />
+      <path d="M10 9v6" />
+      <path d="M14 9v6" />
+      <path d="M12 9v6" />
+      <path d="M9 12h6" />
     </svg>
   );
 }
 
 function PadelBallIcon({className}: {className?: string}) {
     return (
-        <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className={className || "h-8 w-8 text-primary"}
-        >
-            <circle cx="12" cy="12" r="10" />
-            <path d="M4.2 16.8c3.3-3.3 8.3-3.3 11.6 0" />
-        </svg>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        className={className || "h-8 w-8 text-primary"}
+      >
+        <circle cx="12" cy="12" r="10" />
+        <path d="M4.2 16.8c3.3-3.3 8.3-3.3 11.6 0" />
+      </svg>
     )
 }
 
 const facilities = [
     {
-        icon: <PadelIcon />,
+        icon: <PadelRacketIcon />,
         title: "Pádel",
         description: "Reserva nuestras canchas de pádel de última generación. Perfectas para partidos amistosos o competitivos."
     },
@@ -137,10 +143,12 @@ export default function HomePage() {
       <section className="py-16 sm:py-24 bg-background">
         <div className="container mx-auto px-4">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <Card className="bg-card/80 border-border/60 shadow-lg rounded-xl flex flex-col items-center justify-center p-12 text-center h-full">
-              <PadelIcon className="h-16 w-16 text-primary mb-4" />
-              <h3 className="font-headline text-4xl font-bold text-primary">BATA PÁDEL</h3>
-            </Card>
+            <div className="flex justify-center">
+              <Card className="bg-card/80 border-border/60 shadow-lg rounded-xl flex flex-col items-center justify-center p-12 text-center h-full max-w-md">
+                <PadelRacketIcon className="h-16 w-16 text-primary mb-4" />
+                <h3 className="font-headline text-4xl font-bold text-primary">BATA PÁDEL</h3>
+              </Card>
+            </div>
             <div className="text-center lg:text-left">
               <div className="inline-block p-3 rounded-full bg-primary/10 mb-4">
                 <Users className="h-8 w-8 text-primary" />
@@ -197,11 +205,10 @@ export default function HomePage() {
         </div>
       </section>
 
-
       <footer className="bg-background border-t border-border/60 py-8">
         <div className="container mx-auto px-4 text-center text-muted-foreground">
           <div className="flex justify-center items-center gap-2 mb-4">
-            <PadelIcon className="h-6 w-6 text-foreground" />
+            <PadelRacketIcon className="h-6 w-6 text-foreground" />
             <span className="font-headline text-lg font-semibold text-foreground">BATA PÁDEL</span>
           </div>
           <div className="flex justify-center items-center gap-6 mb-4 text-sm">

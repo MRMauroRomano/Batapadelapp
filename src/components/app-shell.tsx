@@ -35,20 +35,26 @@ const navItems = [
   { href: "/galeria", label: "Galería", icon: GalleryHorizontal },
 ];
 
-function PadelIcon() {
+function PadelRacketIcon({className}: {className?: string}) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 24 24"
-      fill="currentColor"
-      className="h-6 w-6"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className || "h-6 w-6"}
     >
-      <path
-        d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"
-      />
-      <path
-        d="M13.54 15.82c-1.33 1.13-3.26 1.04-4.46-.22-.96-1.01-.96-2.61 0-3.62l4.46-4.7c.39-.39 1.02-.39 1.41 0s.39 1.02 0 1.41l-4.46 4.7c-.19.2-.19.51 0 .71.39.39 1.02.39 1.41 0l3.05-3.05c.39-.39 1.02-.39 1.41 0s.39 1.02 0 1.41l-3.05 3.05c-.68.68-1.78.75-2.53.18z"
-      />
+      <circle cx="12" cy="12" r="7" />
+      <path d="m12 19-8.5 2.5" />
+      <path d="m12 19 8.5 2.5" />
+      <path d="M9 10h6" />
+      <path d="M10 9v6" />
+      <path d="M14 9v6" />
+      <path d="M12 9v6" />
+      <path d="M9 12h6" />
     </svg>
   );
 }
@@ -66,7 +72,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 href="#"
                 className="flex items-center gap-2 text-lg font-semibold md:text-base"
               >
-                <PadelIcon />
+                <PadelRacketIcon />
                 <span className="font-headline hidden md:inline-block">BATA PÁDEL</span>
             </Link>
         </div>
@@ -103,7 +109,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     href="#"
                     className="flex items-center gap-2 text-lg font-semibold"
                   >
-                    <PadelIcon />
+                    <PadelRacketIcon />
                     <span className="font-headline">BATA PÁDEL</span>
                   </Link>
                   {navItems.map((item) => (
