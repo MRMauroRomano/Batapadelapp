@@ -9,23 +9,13 @@ import { Container } from "@/components/app-shell";
 
 function PadelRacketIcon({ className }: { className?: string }) {
   return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
+    <Image
+      src="https://cdn-icons-png.freepik.com/512/4074/4074578.png"
+      alt="Padel Racket Icon"
+      width={24}
+      height={24}
       className={className || "h-6 w-6"}
-    >
-      <path d="M14.782 5.343a6.002 6.002 0 0 0-8.484 0l-1.06 1.06 8.484 8.485 1.06-1.06a6 6 0 0 0 0-8.485Z" />
-      <path d="m11.293 8.832 3.535-3.535" />
-      <path d="M12 15.314 5.929 9.243" />
-      <path d="m15.313 12-6.07-6.07" />
-      <path d="M5.929 14.828 3.536 12.435l-1.414 1.414 2.393 2.393" />
-      <path d="m8.828 17.728 2.393-2.393-1.414-1.414-2.393 2.393" />
-    </svg>
+    />
   );
 }
 
@@ -91,7 +81,7 @@ export default function HomePage() {
       <section className="relative h-[85vh] flex-1 bg-background">
         {heroImage && (
           <Image
-            src={heroImage.imageUrl}
+            src="https://i.imgur.com/uP2dG2j.jpeg"
             alt={heroImage.description}
             fill
             className="object-cover"

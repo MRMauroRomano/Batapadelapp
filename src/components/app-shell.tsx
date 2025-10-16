@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import {
   Bell,
@@ -38,21 +39,13 @@ const navItems = [
 
 function PadelRacketIcon({className}: {className?: string}) {
   return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className || "h-6 w-6"}
-    >
-      <circle cx="15" cy="9" r="6" />
-      <path d="m11.5 12.5-8 8" />
-      <path d="m14 8 h2" />
-      <path d="m17 11 v-2" />
-    </svg>
+    <Image 
+      src="https://cdn-icons-png.freepik.com/512/4074/4074578.png"
+      alt="Padel Racket Icon"
+      width={24}
+      height={24}
+      className={cn("h-6 w-6", className)}
+    />
   );
 }
 
