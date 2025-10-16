@@ -56,9 +56,9 @@ function PadelRacketIcon({className}: {className?: string}) {
   );
 }
 
-const Container = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
+export const Container = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
-    className={cn("mx-auto w-full max-w-7xl px-4 md:px-6", className)}
+    className={cn("mx-auto w-full max-w-7xl", className)}
     {...props}
   />
 );
@@ -69,8 +69,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-screen w-full flex-col">
-       <header className="sticky top-0 flex h-16 items-center border-b bg-card/95 z-40 backdrop-blur-sm">
-        <Container className="flex items-center w-full">
+       <header className="sticky top-0 flex h-16 items-center border-b bg-card/95 z-40 backdrop-blur-sm px-4 md:px-6">
+        <div className="flex items-center w-full">
             {/* Left Section - Logo */}
             <div className="flex items-center justify-start">
                 <Link
@@ -156,7 +156,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   </DropdownMenu>
                 </div>
             </div>
-        </Container>
+        </div>
       </header>
       <main className="flex flex-1 flex-col gap-4 p-0 lg:gap-6 lg:p-0">{children}</main>
     </div>

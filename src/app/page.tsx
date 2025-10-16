@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Trophy, Coffee, Car, AirVent, Users, MapPin } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Container } from "@/components/app-shell";
 
 function PadelRacketIcon({ className }: { className?: string }) {
   return (
@@ -116,95 +117,101 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="py-16 sm:py-24 bg-background">
-          <div className="container mx-auto px-4">
-              <div className="text-center mb-12">
-                  <h2 className="font-headline text-3xl md:text-4xl font-bold tracking-tight">Nuestras Instalaciones</h2>
-                  <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">
-                      Contamos con todo lo necesario para que disfrutes al máximo tu experiencia deportiva.
-                  </p>
-              </div>
-              <div className="grid grid-cols-3 gap-4 max-w-3xl mx-auto">
-                  {facilities.map((facility, index) => (
-                      <Card key={index} className="flex flex-col items-center text-center p-4 shadow-lg rounded-xl transition-transform transform hover:-translate-y-1 bg-card">
-                        <div className="bg-primary/10 p-3 rounded-full mb-3">
-                          {facility.icon}
-                        </div>
-                        <h3 className="text-md font-bold mb-1 text-white">{facility.title}</h3>
-                        <p className="text-muted-foreground text-xs flex-grow">{facility.description}</p>
-                      </Card>
-                  ))}
-              </div>
-          </div>
-      </section>
-      
-      <section className="py-16 sm:py-24 bg-card">
-        <div className="container mx-auto px-4">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="flex justify-center">
-              <Card className="bg-card/80 border-border/60 shadow-lg rounded-xl flex flex-col items-center justify-center p-12 text-center h-full max-w-md">
-                <PadelRacketIcon className="h-16 w-16 text-primary mb-4" />
-                <h3 className="font-headline text-4xl font-bold text-primary">BATA PÁDEL</h3>
-              </Card>
-            </div>
-            <div className="text-center lg:text-left">
-              <div className="inline-block p-3 rounded-full bg-primary/10 mb-4">
-                <Users className="h-8 w-8 text-primary" />
-              </div>
-              <h2 className="font-headline text-3xl md:text-4xl font-bold tracking-tight">Quiénes Somos</h2>
-              <p className="text-muted-foreground mt-4 max-w-xl mx-auto lg:mx-0">
-                Somos un club apasionado por el deporte, dedicado a ofrecer las mejores instalaciones y un ambiente amigable para todos nuestros miembros. Nuestra misión es fomentar la comunidad y el amor por el pádel y el fútbol.
-              </p>
-              <Button asChild className="mt-6">
-                <Link href="#">
-                  Únete a Nosotros <ArrowRight className="ml-2 h-4 w-4" />
-                </Link>
-              </Button>
-            </div>
-          </div>
-        </div>
-      </section>
-      
-      <section className="py-16 sm:py-24 bg-background">
-        <div className="container mx-auto px-4">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="order-2 lg:order-1">
-                 <div className="text-center lg:text-left">
-                  <div className="inline-block p-3 rounded-full bg-primary/10 mb-4">
-                    <MapPin className="h-8 w-8 text-primary" />
-                  </div>
-                  <h2 className="font-headline text-3xl md:text-4xl font-bold tracking-tight">¿Dónde Encontrarnos?</h2>
-                  <p className="text-muted-foreground mt-4 max-w-xl mx-auto lg:mx-0">
-                    Estamos ubicados en Luque, Córdoba, con fácil acceso y estacionamiento.
-                  </p>
-                  <div className="mt-6 flex items-center justify-center lg:justify-start gap-3">
-                    <MapPin className="h-5 w-5 text-primary" />
-                    <span className="font-medium">Los Inmigrantes - Tomas Cuello, Luque, Córdoba</span>
-                  </div>
-                  <Button asChild variant="outline" className="mt-6">
-                    <Link href="#">
-                      Ver Ubicación <MapPin className="ml-2 h-4 w-4" />
-                    </Link>
-                  </Button>
+      <Container>
+        <section className="py-16 sm:py-24 bg-background">
+            <div className="px-4">
+                <div className="text-center mb-12">
+                    <h2 className="font-headline text-3xl md:text-4xl font-bold tracking-tight">Nuestras Instalaciones</h2>
+                    <p className="text-muted-foreground mt-4 max-w-2xl mx-auto">
+                        Contamos con todo lo necesario para que disfrutes al máximo tu experiencia deportiva.
+                    </p>
+                </div>
+                <div className="grid grid-cols-3 gap-4 max-w-3xl mx-auto">
+                    {facilities.map((facility, index) => (
+                        <Card key={index} className="flex flex-col items-center text-center p-4 shadow-lg rounded-xl transition-transform transform hover:-translate-y-1 bg-card">
+                          <div className="bg-primary/10 p-3 rounded-full mb-3">
+                            {facility.icon}
+                          </div>
+                          <h3 className="text-md font-bold mb-1 text-white">{facility.title}</h3>
+                          <p className="text-muted-foreground text-xs flex-grow">{facility.description}</p>
+                        </Card>
+                    ))}
                 </div>
             </div>
-            <div className="order-1 lg:order-2 h-80 relative">
-               {locationImage && (
-                <Image 
-                  src={locationImage.imageUrl}
-                  alt={locationImage.description}
-                  fill
-                  className="object-cover rounded-xl shadow-lg"
-                  data-ai-hint={locationImage.imageHint}
-                />
-               )}
+        </section>
+      </Container>
+      
+      <Container>
+        <section className="py-16 sm:py-24 bg-card">
+          <div className="px-4">
+            <div className="grid lg:grid-cols-2 gap-12 items-center">
+              <div className="flex justify-center">
+                <Card className="bg-card/80 border-border/60 shadow-lg rounded-xl flex flex-col items-center justify-center p-12 text-center h-full max-w-md">
+                  <PadelRacketIcon className="h-16 w-16 text-primary mb-4" />
+                  <h3 className="font-headline text-4xl font-bold text-primary">BATA PÁDEL</h3>
+                </Card>
+              </div>
+              <div className="text-center lg:text-left">
+                <div className="inline-block p-3 rounded-full bg-primary/10 mb-4">
+                  <Users className="h-8 w-8 text-primary" />
+                </div>
+                <h2 className="font-headline text-3xl md:text-4xl font-bold tracking-tight">Quiénes Somos</h2>
+                <p className="text-muted-foreground mt-4 max-w-xl mx-auto lg:mx-0">
+                  Somos un club apasionado por el deporte, dedicado a ofrecer las mejores instalaciones y un ambiente amigable para todos nuestros miembros. Nuestra misión es fomentar la comunidad y el amor por el pádel y el fútbol.
+                </p>
+                <Button asChild className="mt-6">
+                  <Link href="#">
+                    Únete a Nosotros <ArrowRight className="ml-2 h-4 w-4" />
+                  </Link>
+                </Button>
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </Container>
+      
+      <Container>
+        <section className="py-16 sm:py-24 bg-background">
+          <div className="px-4">
+            <div className="grid lg:grid-cols-2 gap-12 items-center">
+              <div className="order-2 lg:order-1">
+                   <div className="text-center lg:text-left">
+                    <div className="inline-block p-3 rounded-full bg-primary/10 mb-4">
+                      <MapPin className="h-8 w-8 text-primary" />
+                    </div>
+                    <h2 className="font-headline text-3xl md:text-4xl font-bold tracking-tight">¿Dónde Encontrarnos?</h2>
+                    <p className="text-muted-foreground mt-4 max-w-xl mx-auto lg:mx-0">
+                      Estamos ubicados en Luque, Córdoba, con fácil acceso y estacionamiento.
+                    </p>
+                    <div className="mt-6 flex items-center justify-center lg:justify-start gap-3">
+                      <MapPin className="h-5 w-5 text-primary" />
+                      <span className="font-medium">Los Inmigrantes - Tomas Cuello, Luque, Córdoba</span>
+                    </div>
+                    <Button asChild variant="outline" className="mt-6">
+                      <Link href="#">
+                        Ver Ubicación <MapPin className="ml-2 h-4 w-4" />
+                      </Link>
+                    </Button>
+                  </div>
+              </div>
+              <div className="order-1 lg:order-2 h-80 relative">
+                 {locationImage && (
+                  <Image 
+                    src={locationImage.imageUrl}
+                    alt={locationImage.description}
+                    fill
+                    className="object-cover rounded-xl shadow-lg"
+                    data-ai-hint={locationImage.imageHint}
+                  />
+                 )}
+              </div>
+            </div>
+          </div>
+        </section>
+      </Container>
 
       <footer className="bg-card border-t border-border/60 py-8">
-        <div className="container mx-auto px-4 text-center text-muted-foreground">
+        <div className="px-4 text-center text-muted-foreground">
           <div className="flex justify-center items-center gap-2 mb-4">
             <PadelRacketIcon className="h-6 w-6 text-foreground" />
             <span className="font-headline text-lg font-semibold text-foreground">BATA PÁDEL</span>
@@ -219,5 +226,3 @@ export default function HomePage() {
     </div>
   );
 }
-
-    
