@@ -1,3 +1,34 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "user-avatar",
+      "description": "User avatar",
+      "imageUrl": "https://picsum.photos/seed/user-avatar/100/100",
+      "imageHint": "person portrait"
+    },
+    {
+      "id": "tournament-poster-1",
+      "description": "Poster for the summer open tournament",
+      "imageUrl": "https://picsum.photos/seed/tourney1/600/400",
+      "imageHint": "padel tournament"
+    },
+    {
+      "id": "tournament-poster-2",
+      "description": "Poster for the amateur cup",
+      "imageUrl": "https://picsum.photos/seed/tourney2/600/400",
+      "imageHint": "trophy sport"
+    },
+    {
+      "id": "payment-receipt",
+      "description": "Example of a payment receipt",
+      "imageUrl": "https://picsum.photos/seed/receipt/400/600",
+      "imageHint": "receipt document"
+    },
+    {
+      "id": "padel-court",
+      "description": "A picture of a padel court",
+      "imageUrl": "https://picsum.photos/seed/padel-court/600/400",
+      "imageHint": "padel court"
+    }
+  ]
 }
