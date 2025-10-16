@@ -33,7 +33,7 @@ function FutbolIcon({className}: {className?: string}) {
 
 const facilities = [
     {
-        icon: <PadelRacketIcon className="h-6 w-6" />,
+        icon: <PadelRacketIcon className="h-6 w-6 invert-colors" />,
         title: "Pádel",
         description: "Reserva nuestras canchas de pádel de última generación."
     },
