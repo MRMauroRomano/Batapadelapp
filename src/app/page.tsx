@@ -7,25 +7,20 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 function PadelRacketIcon({className}: {className?: string}) {
   return (
-    <svg
-      xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
+    <svg 
+      xmlns="http://www.w3.org/2000/svg" 
+      viewBox="0 0 24 24" 
+      fill="none" 
+      stroke="currentColor" 
+      strokeWidth="1.5" 
+      strokeLinecap="round" 
+      strokeLinejoin="round" 
       className={className || "h-8 w-8 text-primary"}
     >
-      <path d="M12.29 18.71l-2.02 2.02" />
-      <path d="M14.31 16.69l-2.02 2.02" />
-      <path d="M16.33 14.67l-2.02 2.02" />
-      <path d="M18.35 12.65l-2.02 2.02" />
-      <path d="M20.37 10.63l-2.02 2.02" />
-      <path d="M18.83 5.17a4.95 4.95 0 0 0-7 0" />
-      <path d="M11.83 12.17a4.95 4.95 0 0 0 7 0" />
-      <path d="M10.12 13.88 2.5 21.5" />
-      <path d="M14.5 9.5 9.5 14.5" />
+      <path d="M10.26 13.43L2.5 21.5" />
+      <circle cx="14" cy="10" r="7" />
+      <path d="M14 10s-2.5-1.5-3.5-3" />
+      <path d="M15 8.5s-1.5-1-2.5-1.5" />
     </svg>
   );
 }
