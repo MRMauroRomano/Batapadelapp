@@ -99,7 +99,7 @@ export default function HomePage() {
           />
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-background/0 to-background/0" />
-        <div className="relative z-10 flex flex-col items-start justify-center h-full text-left text-primary-foreground px-4 md:px-20 lg:px-48">
+        <div className="relative z-10 flex flex-col items-center justify-center h-full text-center text-primary-foreground px-4">
           <h1 className="text-5xl md:text-7xl font-bold font-headline tracking-tighter text-white" style={{textShadow: '0 2px 4px rgba(0,0,0,0.5)'}}>
             BATA PÁDEL
           </h1>
@@ -124,7 +124,7 @@ export default function HomePage() {
                       Contamos con todo lo necesario para que disfrutes al máximo tu experiencia deportiva.
                   </p>
               </div>
-              <div className="grid grid-cols-2 lg:grid-cols-2 gap-6 max-w-4xl mx-auto">
+              <div className="grid grid-cols-2 lg:grid-cols-3 gap-6 max-w-4xl mx-auto">
                   {facilities.map((facility, index) => (
                       <Card key={index} className="flex flex-col items-center text-center p-6 shadow-lg rounded-xl transition-transform transform hover:-translate-y-1 bg-card">
                         <div className="bg-primary/10 p-3 rounded-full mb-4">
