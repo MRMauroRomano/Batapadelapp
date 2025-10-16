@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Trophy, Coffee, Car, AirVent, Users, MapPin, Orbit } from "lucide-react";
+import { ArrowRight, Trophy, Coffee, Car, AirVent, Users, MapPin } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 function PadelRacketIcon({className}: {className?: string}) {
@@ -17,14 +17,15 @@ function PadelRacketIcon({className}: {className?: string}) {
       strokeLinejoin="round"
       className={className || "h-8 w-8 text-primary"}
     >
-      <circle cx="12" cy="12" r="7" />
-      <path d="m12 19-8.5 2.5" />
-      <path d="m12 19 8.5 2.5" />
-      <path d="M9 10h6" />
-      <path d="M10 9v6" />
-      <path d="M14 9v6" />
-      <path d="M12 9v6" />
-      <path d="M9 12h6" />
+      <path d="M12.29 18.71l-2.02 2.02" />
+      <path d="M14.31 16.69l-2.02 2.02" />
+      <path d="M16.33 14.67l-2.02 2.02" />
+      <path d="M18.35 12.65l-2.02 2.02" />
+      <path d="M20.37 10.63l-2.02 2.02" />
+      <path d="M18.83 5.17a4.95 4.95 0 0 0-7 0" />
+      <path d="M11.83 12.17a4.95 4.95 0 0 0 7 0" />
+      <path d="M10.12 13.88 2.5 21.5" />
+      <path d="M14.5 9.5 9.5 14.5" />
     </svg>
   );
 }
