@@ -84,4 +84,9 @@
   }
 }
 
+@layer utilities {
+  .invert-colors {
+    filter: brightness(0) invert(1);
+  }
+}
     

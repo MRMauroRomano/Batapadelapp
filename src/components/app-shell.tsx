@@ -62,15 +62,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-screen w-full flex-col">
-       <header className="sticky top-0 flex h-16 items-center border-b bg-card/95 z-40 backdrop-blur-sm px-4 md:px-6">
-        <div className="flex items-center w-full">
+       <header className="sticky top-0 flex h-16 items-center border-b bg-card/95 z-40 backdrop-blur-sm">
+        <div className="flex items-center w-full px-4 md:px-6">
             {/* Left Section - Logo */}
             <div className="flex items-center justify-start">
                 <Link
                     href="#"
                     className="flex items-center gap-2 text-lg font-semibold md:text-base"
                   >
-                    <PadelRacketIcon />
+                    <PadelRacketIcon className="invert-colors" />
                     <span className="font-headline hidden md:inline-block">BATA PÁDEL</span>
                 </Link>
             </div>
@@ -107,7 +107,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                         href="#"
                         className="flex items-center gap-2 text-lg font-semibold"
                       >
-                        <PadelRacketIcon />
+                        <PadelRacketIcon className="invert-colors" />
                         <span className="font-headline">BATA PÁDEL</span>
                       </Link>
                       {navItems.map((item) => (

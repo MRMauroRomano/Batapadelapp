@@ -40,7 +40,7 @@ function PadelBallIcon({className}: {className?: string}) {
 
 const facilities = [
     {
-        icon: <PadelRacketIcon className="h-6 w-6 text-primary" />,
+        icon: <PadelRacketIcon className="h-6 w-6" />,
         title: "Pádel",
         description: "Reserva nuestras canchas de pádel de última generación."
     },
@@ -203,7 +203,7 @@ export default function HomePage() {
       <footer className="bg-card border-t border-border/60">
         <div className="w-full mx-auto p-4 md:py-6 flex items-center justify-between">
             <div className="flex items-center gap-2">
-                <PadelRacketIcon className="h-6 w-6 text-foreground" />
+                <PadelRacketIcon className="h-6 w-6 text-foreground invert-colors" />
                 <span className="font-headline text-lg font-semibold text-foreground">BATA PÁDEL</span>
             </div>
             <span className="text-sm text-muted-foreground text-center">&copy; {new Date().getFullYear()} Bata Pádel. Todos los derechos reservados.</span>
