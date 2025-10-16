@@ -44,6 +44,7 @@ function PadelBallIcon({className}: {className?: string}) {
       >
         <circle cx="12" cy="12" r="10" />
         <path d="M4.2 16.8c3.3-3.3 8.3-3.3 11.6 0" />
+        <path d="M19.8 7.2c-3.3 3.3-8.3 3.3-11.6 0" />
       </svg>
     )
 }
