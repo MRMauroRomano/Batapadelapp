@@ -6,7 +6,7 @@ import Link from "next/link";
 import { ArrowRight, Trophy, Coffee, Car, AirVent, Users, MapPin } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
-function PadelRacketIcon({className}: {className?: string}) {
+function PadelRacketIcon({ className }: { className?: string }) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -16,12 +16,14 @@ function PadelRacketIcon({className}: {className?: string}) {
       strokeWidth="1.5"
       strokeLinecap="round"
       strokeLinejoin="round"
-      className={className || "h-8 w-8 text-primary"}
+      className={className || "h-6 w-6"}
     >
-      <circle cx="15" cy="9" r="6" />
-      <path d="m11.5 12.5-8 8" />
-      <path d="m14 8 h2" />
-      <path d="m17 11 v-2" />
+      <path d="M14.782 5.343a6.002 6.002 0 0 0-8.484 0l-1.06 1.06 8.484 8.485 1.06-1.06a6 6 0 0 0 0-8.485Z" />
+      <path d="m11.293 8.832 3.535-3.535" />
+      <path d="M12 15.314 5.929 9.243" />
+      <path d="m15.313 12-6.07-6.07" />
+      <path d="M5.929 14.828 3.536 12.435l-1.414 1.414 2.393 2.393" />
+      <path d="m8.828 17.728 2.393-2.393-1.414-1.414-2.393 2.393" />
     </svg>
   );
 }
@@ -122,14 +124,14 @@ export default function HomePage() {
                       Contamos con todo lo necesario para que disfrutes al máximo tu experiencia deportiva.
                   </p>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                   {facilities.map((facility, index) => (
-                      <Card key={index} className="bg-card flex flex-col items-center text-center p-6 shadow-md rounded-xl transition-transform transform hover:scale-105">
-                        <div className="bg-primary/10 p-3 rounded-full mb-4">
+                      <Card key={index} className="bg-white text-card-foreground flex flex-col items-center text-center p-4 shadow-md rounded-lg transition-transform transform hover:scale-105">
+                        <div className="bg-primary/10 p-2 rounded-full mb-3">
                           {facility.icon}
                         </div>
-                        <h3 className="text-md font-semibold mb-1">{facility.title}</h3>
-                        <p className="text-muted-foreground text-sm flex-grow">{facility.description}</p>
+                        <h3 className="text-base font-semibold mb-1">{facility.title}</h3>
+                        <p className="text-muted-foreground text-xs flex-grow">{facility.description}</p>
                       </Card>
                   ))}
               </div>
@@ -217,5 +219,3 @@ export default function HomePage() {
     </div>
   );
 }
-
-    
