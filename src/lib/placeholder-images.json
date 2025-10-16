@@ -35,6 +35,12 @@
       "description": "A picture of a padel court",
       "imageUrl": "https://picsum.photos/seed/padel-court/600/400",
       "imageHint": "padel court"
+    },
+    {
+      "id": "location-image",
+      "description": "Woman looking at the sunset",
+      "imageUrl": "https://picsum.photos/seed/location/600/400",
+      "imageHint": "woman sunset"
     }
   ]
 }
