@@ -210,17 +210,17 @@ export default function HomePage() {
         </section>
       </Container>
 
-      <footer className="bg-card border-t border-border/60 py-8">
-        <div className="px-4 text-center text-muted-foreground">
-          <div className="flex justify-center items-center gap-2 mb-4">
-            <PadelRacketIcon className="h-6 w-6 text-foreground" />
-            <span className="font-headline text-lg font-semibold text-foreground">BATA PÁDEL</span>
-          </div>
-          <div className="flex justify-center items-center gap-6 mb-4 text-sm">
-              <Link href="#" className="hover:text-primary transition-colors">Instagram</Link>
-              <Link href="#" className="hover:text-primary transition-colors">Políticas de Cancelación</Link>
-          </div>
-          <p className="text-xs">&copy; {new Date().getFullYear()} Bata Pádel. Todos los derechos reservados.</p>
+      <footer className="bg-card border-t border-border/60">
+        <div className="w-full mx-auto p-4 md:py-6 flex items-center justify-between">
+            <div className="flex items-center gap-2">
+                <PadelRacketIcon className="h-6 w-6 text-foreground" />
+                <span className="font-headline text-lg font-semibold text-foreground">BATA PÁDEL</span>
+            </div>
+            <span className="text-sm text-muted-foreground text-center">&copy; {new Date().getFullYear()} Bata Pádel. Todos los derechos reservados.</span>
+            <div className="flex items-center gap-6 text-sm">
+                <Link href="#" className="hover:text-primary transition-colors">Instagram</Link>
+                <Link href="#" className="hover:text-primary transition-colors">Políticas de Cancelación</Link>
+            </div>
         </div>
       </footer>
     </div>
