@@ -19,22 +19,15 @@ function PadelRacketIcon({ className }: { className?: string }) {
   );
 }
 
-function PadelBallIcon({className}: {className?: string}) {
+function FutbolIcon({className}: {className?: string}) {
     return (
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className={className || "h-8 w-8 text-primary"}
-      >
-        <circle cx="12" cy="12" r="10" />
-        <path d="M4.2 16.8c3.3-3.3 8.3-3.3 11.6 0" />
-        <path d="M19.8 7.2c-3.3 3.3-8.3 3.3-11.6 0" />
-      </svg>
+        <Image
+            src="https://cdn-icons-png.freepik.com/512/4074/4074574.png"
+            alt="Futbol Icon"
+            width={24}
+            height={24}
+            className={className || "h-6 w-6"}
+        />
     )
 }
 
@@ -45,7 +38,7 @@ const facilities = [
         description: "Reserva nuestras canchas de pádel de última generación."
     },
     {
-        icon: <PadelBallIcon className="h-6 w-6 text-primary" />,
+        icon: <FutbolIcon className="h-6 w-6 invert-colors brightness-0" />,
         title: "Fútbol",
         description: "Disfruta de un partido de fútbol 5 en césped sintético de alta calidad."
     },
