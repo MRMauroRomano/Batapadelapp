@@ -37,20 +37,20 @@ const navItems = [
 
 function PadelRacketIcon({className}: {className?: string}) {
   return (
-    <svg 
-      xmlns="http://www.w3.org/2000/svg" 
-      viewBox="0 0 24 24" 
-      fill="none" 
-      stroke="currentColor" 
-      strokeWidth="1.5" 
-      strokeLinecap="round" 
-      strokeLinejoin="round" 
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
       className={className || "h-6 w-6"}
     >
-      <path d="M10.26 13.43L2.5 21.5" />
-      <circle cx="14" cy="10" r="7" />
-      <path d="M14 10s-2.5-1.5-3.5-3" />
-      <path d="M15 8.5s-1.5-1-2.5-1.5" />
+      <circle cx="15" cy="9" r="6" />
+      <path d="m11.5 12.5-8 8" />
+      <path d="m14 8 h2" />
+      <path d="m17 11 v-2" />
     </svg>
   );
 }
