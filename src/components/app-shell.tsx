@@ -60,7 +60,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-screen w-full flex-col">
-       <header className="sticky top-0 flex h-16 items-center border-b bg-background/80 px-4 md:px-6 z-40 backdrop-blur-sm">
+       <header className="sticky top-0 flex h-16 items-center border-b bg-card/95 px-4 md:px-6 z-40 backdrop-blur-sm">
         
         {/* Left Section - Logo */}
         <div className="flex items-center justify-start">
