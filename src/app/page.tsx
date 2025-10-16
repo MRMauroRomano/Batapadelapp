@@ -1,3 +1,4 @@
+
 import { Button } from "@/components/ui/button";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import Image from "next/image";
@@ -46,34 +47,34 @@ function PadelBallIcon({className}: {className?: string}) {
 
 const facilities = [
     {
-        icon: <PadelRacketIcon />,
+        icon: <PadelRacketIcon className="h-6 w-6 text-primary" />,
         title: "Pádel",
-        description: "Reserva nuestras canchas de pádel de última generación. Perfectas para partidos amistosos o competitivos."
+        description: "Reserva nuestras canchas de pádel de última generación."
     },
     {
-        icon: <PadelBallIcon />,
+        icon: <PadelBallIcon className="h-6 w-6 text-primary" />,
         title: "Fútbol",
-        description: "Disfruta de un partido de fútbol 5 en nuestras canchas de césped sintético de alta calidad."
+        description: "Disfruta de un partido de fútbol 5 en césped sintético de alta calidad."
     },
     {
-        icon: <Trophy className="h-8 w-8 text-primary"/>,
+        icon: <Trophy className="h-6 w-6 text-primary"/>,
         title: "Torneos",
         description: "Próximamente"
     },
     {
-        icon: <Coffee className="h-8 w-8 text-primary"/>,
+        icon: <Coffee className="h-6 w-6 text-primary"/>,
         title: "Bar y Cafetería",
-        description: "Relájate después del partido en nuestro bar con una amplia variedad de bebidas y snacks."
+        description: "Relájate después del partido con bebidas y snacks."
     },
     {
-        icon: <Car className="h-8 w-8 text-primary"/>,
+        icon: <Car className="h-6 w-6 text-primary"/>,
         title: "Estacionamiento",
-        description: "Contamos con un amplio estacionamiento privado y seguro para tu comodidad."
+        description: "Amplio estacionamiento privado y seguro para tu comodidad."
     },
     {
-        icon: <AirVent className="h-8 w-8 text-primary"/>,
+        icon: <AirVent className="h-6 w-6 text-primary"/>,
         title: "Ambiente Climatizado",
-        description: "Nuestras instalaciones están completamente climatizadas para tu confort en cualquier época del año."
+        description: "Instalaciones completamente climatizadas para tu confort."
     }
 ]
 
@@ -121,13 +122,13 @@ export default function HomePage() {
                       Contamos con todo lo necesario para que disfrutes al máximo tu experiencia deportiva.
                   </p>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {facilities.map((facility, index) => (
-                      <Card key={index} className="bg-card flex flex-col items-center text-center p-6 shadow-lg rounded-xl">
-                        <div className="bg-primary/10 p-4 rounded-full mb-4">
+                      <Card key={index} className="bg-card flex flex-col items-center text-center p-6 shadow-md rounded-xl transition-transform transform hover:scale-105">
+                        <div className="bg-primary/10 p-3 rounded-full mb-4">
                           {facility.icon}
                         </div>
-                        <h3 className="text-lg font-semibold mb-2">{facility.title}</h3>
+                        <h3 className="text-md font-semibold mb-1">{facility.title}</h3>
                         <p className="text-muted-foreground text-sm flex-grow">{facility.description}</p>
                       </Card>
                   ))}
@@ -216,3 +217,5 @@ export default function HomePage() {
     </div>
   );
 }
+
+    
