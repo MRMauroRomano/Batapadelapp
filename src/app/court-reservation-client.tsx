@@ -84,12 +84,12 @@ export default function CourtReservationClient({ sport }: { sport: 'padel' | 'fu
                     return (
                       <Button
                         key={time}
-                        variant={isAvailable ? "outline" : "secondary"}
+                        variant={isAvailable ? "default" : "destructive"}
                         disabled={!isAvailable}
-                        className="flex-col h-auto py-2"
+                        className={`flex-col h-auto py-2 text-white ${isAvailable ? 'bg-blue-400 hover:bg-blue-500' : 'bg-red-500 hover:bg-red-600'}`}
                       >
                         <span className="font-semibold text-sm">{time}</span>
-                        <span className="text-xs text-muted-foreground">
+                        <span className="text-xs">
                           {isAvailable ? "Disponible" : "Reservado"}
                         </span>
                       </Button>
