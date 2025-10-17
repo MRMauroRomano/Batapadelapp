@@ -194,13 +194,13 @@ export default function HomePage() {
       </Container>
 
       <footer className="bg-card/95 border-t border-border/60">
-        <div className="w-full mx-auto p-4 md:py-6 flex items-center justify-between">
+        <div className="w-full mx-auto p-4 md:py-6 flex flex-col md:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-2">
                 <PadelRacketIcon className="h-6 w-6 text-foreground invert-colors" />
                 <span className="font-headline text-lg font-semibold text-foreground">BATA PÁDEL</span>
             </div>
-            <span className="text-sm text-muted-foreground text-center">&copy; {new Date().getFullYear()} Bata Pádel. Todos los derechos reservados.</span>
-            <div className="flex items-center gap-6 text-sm">
+            <span className="text-sm text-muted-foreground text-center order-3 md:order-2">&copy; {new Date().getFullYear()} Bata Pádel. Todos los derechos reservados.</span>
+            <div className="flex items-center gap-6 text-sm order-2 md:order-3">
                 <Link href="#" className="hover:text-primary transition-colors">Instagram</Link>
                 <Link href="#" className="hover:text-primary transition-colors">Políticas de Cancelación</Link>
             </div>
