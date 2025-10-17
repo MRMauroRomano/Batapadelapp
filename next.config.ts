@@ -46,6 +46,12 @@ const nextConfig: NextConfig = {
         hostname: 'img.freepik.com',
         port: '',
         pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'maxpeed.com',
+        port: '',
+        pathname: '/**',
       }
     ],
   },
