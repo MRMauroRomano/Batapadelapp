@@ -80,15 +80,15 @@ export default function PerfilPage() {
         <div className="lg:col-span-2">
           <Tabs defaultValue="upcoming" className="w-full">
             <TabsList className="grid w-full grid-cols-3">
-              <TabsTrigger value="upcoming">Próximas Reservas</TabsTrigger>
+              <TabsTrigger value="upcoming">Reservas</TabsTrigger>
               <TabsTrigger value="history">Historial</TabsTrigger>
               <TabsTrigger value="settings">Ajustes</TabsTrigger>
             </TabsList>
             <TabsContent value="upcoming" className="mt-4">
               <Card className="shadow-md rounded-lg">
                 <CardHeader>
-                  <CardTitle className="font-headline">Próximas Reservas</CardTitle>
-                  <CardDescription>Tus próximas reservas de canchas y torneos.</CardDescription>
+                  <CardTitle className="font-headline">Reservas</CardTitle>
+                  <CardDescription>Tus reservas de canchas y torneos.</CardDescription>
                 </CardHeader>
                 <CardContent>
                   {/* Mobile View */}
