@@ -72,7 +72,7 @@ export default function ReservarPage() {
         </p>
       </div>
 
-      <div className="grid md:grid-cols-2 gap-8 w-full max-w-4xl">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 w-full max-w-4xl">
         <Card className="overflow-hidden cursor-pointer group" onClick={() => setSelectedSport('padel')}>
             {padelCourtImage && (
               <div className="relative h-64">
