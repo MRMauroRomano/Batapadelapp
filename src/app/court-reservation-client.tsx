@@ -297,7 +297,7 @@ export default function CourtReservationClient({ sport }: { sport: 'padel' | 'fu
                         <div className="w-full space-y-2">
                            <Button className="w-full bg-green-600 hover:bg-green-700" onClick={handleNotifyOwner}>
                                 <WhatsAppIcon className="mr-2 h-5 w-5" />
-                                Notificar al Dueño por WhatsApp
+                                Notificar al Complejo por WhatsApp
                             </Button>
                              <Button variant="outline" className="w-full" onClick={() => router.push('/perfil')}>
                                 Ver mis reservas
