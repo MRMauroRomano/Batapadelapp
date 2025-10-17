@@ -19,6 +19,7 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Badge } from "@/components/ui/badge";
+import { Star } from "lucide-react";
 
 const userAvatar = PlaceHolderImages.find((p) => p.id === "user-avatar");
 
@@ -45,6 +46,10 @@ export default function PerfilPage() {
             </Avatar>
             <CardTitle className="font-headline">Juan Pérez</CardTitle>
             <CardDescription>juan.perez@email.com</CardDescription>
+            <div className="flex items-center gap-2 mt-2">
+              <Star className="w-4 h-4 text-yellow-400" />
+              <p className="text-sm text-muted-foreground">Nivel de Pádel: <span className="font-semibold text-foreground">4ta Categoría</span></p>
+            </div>
           </CardHeader>
           <CardContent className="text-center pt-0 p-6">
             <p className="text-sm text-muted-foreground">Miembro desde: 1 Enero, 2023</p>
