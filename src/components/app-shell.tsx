@@ -9,6 +9,7 @@ import {
   GalleryHorizontal,
   Home,
   Menu,
+  Trophy,
 } from "lucide-react";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -30,6 +31,7 @@ const userAvatar = PlaceHolderImages.find((p) => p.id === "user-avatar");
 const navItems = [
   { href: "/", label: "Inicio", icon: Home },
   { href: "/reservar", label: "Reservar", icon: CalendarDays },
+  { href: "/torneos", label: "Torneos", icon: Trophy },
   { href: "/galeria", label: "Galería", icon: GalleryHorizontal },
 ];
 
