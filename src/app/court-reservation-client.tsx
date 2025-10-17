@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from "react";
@@ -6,10 +7,16 @@ import { Calendar } from "@/components/ui/calendar";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-const timeSlots = [
+const defaultTimeSlots = [
   "09:00 - 10:30", "10:30 - 12:00", "12:00 - 13:30", "13:30 - 15:00",
   "15:00 - 16:30", "16:30 - 18:00", "18:00 - 19:30", "19:30 - 21:00"
 ];
+
+const margaritasTimeSlots = [
+  "14:30 - 16:00", "16:00 - 17:30", "17:30 - 19:00",
+  "19:00 - 20:30", "20:30 - 22:00", "22:00 - 23:30"
+];
+
 const padelCourts = ["CANCHA LAS MARGARITAS", "CANCHA ADCL"];
 const futbolCourts = ["CANCHA DE FUTBOL 5 ADCL"];
 
@@ -25,6 +32,13 @@ export default function CourtReservationClient({ sport }: { sport: 'padel' | 'fu
   const [loading, setLoading] = useState(true);
 
   const courts = sport === 'padel' ? padelCourts : futbolCourts;
+  
+  const getTimeSlotsForCourt = (courtName: string) => {
+    if (courtName === "CANCHA LAS MARGARITAS") {
+      return margaritasTimeSlots;
+    }
+    return defaultTimeSlots;
+  };
 
   useEffect(() => {
     setLoading(true);
@@ -33,6 +47,7 @@ export default function CourtReservationClient({ sport }: { sport: 'padel' | 'fu
       const newAvailability: Availability = {};
       courts.forEach(court => {
         newAvailability[court] = {};
+        const timeSlots = getTimeSlotsForCourt(court);
         timeSlots.forEach(time => {
             const random = Math.random();
             if (random < 0.33) {
@@ -49,7 +64,8 @@ export default function CourtReservationClient({ sport }: { sport: 'padel' | 'fu
     }, 300); // Simulate network delay
 
     return () => clearTimeout(timer);
-  }, [date, sport, courts]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [date, sport]);
   
   const getButtonVariant = (status: SlotStatus) => {
     switch (status) {
@@ -115,7 +131,7 @@ export default function CourtReservationClient({ sport }: { sport: 'padel' | 'fu
               </CardHeader>
               <CardContent>
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
-                  {timeSlots.map((time) => {
+                  {getTimeSlotsForCourt(court).map((time) => {
                     const status = availability[court]?.[time] ?? 'booked';
                     return (
                       <Button
