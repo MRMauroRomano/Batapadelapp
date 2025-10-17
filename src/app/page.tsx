@@ -77,7 +77,7 @@ export default function HomePage() {
             src="https://img.freepik.com/fotos-premium/enfoque-selectivo-cuatro-pelotas-padel-cancha-padel-azul-cerca-red-concepto-deportes-raqueta_665346-48776.jpg"
             alt={heroImage.description}
             fill
-            className="object-cover"
+            className="object-cover blur-sm"
             data-ai-hint={heroImage.imageHint}
             priority
           />
