@@ -1,3 +1,6 @@
+
+"use client";
+
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
@@ -19,7 +22,11 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Badge } from "@/components/ui/badge";
-import { Star } from "lucide-react";
+import { Star, Bell, Info, ChevronRight } from "lucide-react";
+import { Switch } from "@/components/ui/switch";
+import { Label } from "@/components/ui/label";
+import { useState } from "react";
+
 
 const userAvatar = PlaceHolderImages.find((p) => p.id === "user-avatar");
 
@@ -34,11 +41,23 @@ const historyReservations = [
   { id: 5, type: "Cancha", detail: "Pádel Rápido", date: "20 Jun, 2024", time: "18:00", status: "Cancelado" },
 ];
 
+const SettingsItem = ({ children, isLast = false }: { children: React.ReactNode, isLast?: boolean }) => (
+    <div className={`flex items-center justify-between p-4 ${!isLast && 'border-b'}`}>
+        {children}
+    </div>
+)
+
 export default function PerfilPage() {
+
+    const [notifications, setNotifications] = useState({
+        reminders: true,
+        promotions: false,
+    });
+
   return (
     <div className="p-4 sm:p-6 flex flex-col gap-8">
       <div className="grid gap-6 lg:grid-cols-3">
-        <Card className="lg:col-span-1 shadow-md rounded-lg">
+        <Card className="lg:col-span-1 shadow-md rounded-lg self-start">
           <CardHeader className="flex flex-col items-center text-center p-6">
             <Avatar className="w-24 h-24 mb-4 border-2 border-primary">
               <AvatarImage src={userAvatar?.imageUrl} data-ai-hint="person portrait" />
@@ -47,7 +66,7 @@ export default function PerfilPage() {
             <CardTitle className="font-headline">Juan Pérez</CardTitle>
             <CardDescription>juan.perez@email.com</CardDescription>
             <div className="flex items-center gap-2 mt-2">
-              <Star className="w-4 h-4 text-yellow-400" />
+              <Star className="w-4 h-4 text-yellow-400 fill-yellow-400" />
               <p className="text-sm text-muted-foreground">Nivel de Pádel: <span className="font-semibold text-foreground">4ta Categoría</span></p>
             </div>
           </CardHeader>
@@ -60,9 +79,10 @@ export default function PerfilPage() {
         </Card>
         <div className="lg:col-span-2">
           <Tabs defaultValue="upcoming" className="w-full">
-            <TabsList className="grid w-full grid-cols-2">
+            <TabsList className="grid w-full grid-cols-3">
               <TabsTrigger value="upcoming">Próximas Reservas</TabsTrigger>
               <TabsTrigger value="history">Historial</TabsTrigger>
+              <TabsTrigger value="settings">Ajustes</TabsTrigger>
             </TabsList>
             <TabsContent value="upcoming" className="mt-4">
               <Card className="shadow-md rounded-lg">
@@ -87,33 +107,44 @@ export default function PerfilPage() {
                         </div>
                       </Card>
                     ))}
+                    {upcomingReservations.length === 0 && <p className="text-muted-foreground text-center">No tienes próximas reservas.</p>}
                   </div>
 
                   {/* Desktop View */}
-                  <Table className="hidden md:table">
-                    <TableHeader>
-                      <TableRow>
-                        <TableHead>Tipo</TableHead>
-                        <TableHead>Detalle</TableHead>
-                        <TableHead>Fecha</TableHead>
-                        <TableHead>Hora</TableHead>
-                        <TableHead className="text-right">Acción</TableHead>
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                      {upcomingReservations.map((res) => (
-                        <TableRow key={res.id}>
-                          <TableCell><Badge variant="secondary">{res.type}</Badge></TableCell>
-                          <TableCell className="font-medium">{res.detail}</TableCell>
-                          <TableCell>{res.date}</TableCell>
-                          <TableCell>{res.time}</TableCell>
-                          <TableCell className="text-right">
-                            <Button variant="destructive" size="sm">Cancelar</Button>
-                          </TableCell>
-                        </TableRow>
-                      ))}
-                    </TableBody>
-                  </Table>
+                   <div className="hidden md:block">
+                      <Table>
+                        <TableHeader>
+                          <TableRow>
+                            <TableHead>Tipo</TableHead>
+                            <TableHead>Detalle</TableHead>
+                            <TableHead>Fecha</TableHead>
+                            <TableHead>Hora</TableHead>
+                            <TableHead className="text-right">Acción</TableHead>
+                          </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                          {upcomingReservations.length > 0 ? (
+                            upcomingReservations.map((res) => (
+                            <TableRow key={res.id}>
+                              <TableCell><Badge variant="secondary">{res.type}</Badge></TableCell>
+                              <TableCell className="font-medium">{res.detail}</TableCell>
+                              <TableCell>{res.date}</TableCell>
+                              <TableCell>{res.time}</TableCell>
+                              <TableCell className="text-right">
+                                <Button variant="destructive" size="sm">Cancelar</Button>
+                              </TableCell>
+                            </TableRow>
+                          ))
+                          ) : (
+                            <TableRow>
+                                <TableCell colSpan={5} className="h-24 text-center">
+                                    No tienes próximas reservas.
+                                </TableCell>
+                            </TableRow>
+                           )}
+                        </TableBody>
+                      </Table>
+                   </div>
                 </CardContent>
               </Card>
             </TabsContent>
@@ -139,33 +170,98 @@ export default function PerfilPage() {
                         </div>
                       </Card>
                     ))}
+                    {historyReservations.length === 0 && <p className="text-muted-foreground text-center">No tienes reservas en tu historial.</p>}
                   </div>
 
                   {/* Desktop View */}
-                  <Table className="hidden md:table">
-                    <TableHeader>
-                      <TableRow>
-                        <TableHead>Detalle</TableHead>
-                        <TableHead>Fecha</TableHead>
-                        <TableHead className="text-right">Estado</TableHead>
-                      </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                      {historyReservations.map((res) => (
-                        <TableRow key={res.id}>
-                          <TableCell className="font-medium">{res.detail}</TableCell>
-                          <TableCell>{res.date}</TableCell>
-                          <TableCell className="text-right">
-                            <Badge variant={res.status === "Cancelado" ? "destructive" : "outline"}>
-                              {res.status}
-                            </Badge>
-                          </TableCell>
+                  <div className="hidden md:block">
+                    <Table>
+                        <TableHeader>
+                        <TableRow>
+                            <TableHead>Detalle</TableHead>
+                            <TableHead>Fecha</TableHead>
+                            <TableHead className="text-right">Estado</TableHead>
                         </TableRow>
-                      ))}
-                    </TableBody>
-                  </Table>
+                        </TableHeader>
+                        <TableBody>
+                         {historyReservations.length > 0 ? (
+                            historyReservations.map((res) => (
+                                <TableRow key={res.id}>
+                                <TableCell className="font-medium">{res.detail}</TableCell>
+                                <TableCell>{res.date}</TableCell>
+                                <TableCell className="text-right">
+                                    <Badge variant={res.status === "Cancelado" ? "destructive" : "outline"}>
+                                    {res.status}
+                                    </Badge>
+                                </TableCell>
+                                </TableRow>
+                            ))
+                         ) : (
+                            <TableRow>
+                                <TableCell colSpan={3} className="h-24 text-center">
+                                     No tienes reservas en tu historial.
+                                </TableCell>
+                            </TableRow>
+                         )}
+                        </TableBody>
+                    </Table>
+                  </div>
                 </CardContent>
               </Card>
+            </TabsContent>
+             <TabsContent value="settings" className="mt-4">
+                <div className="space-y-6">
+                     <Card className="shadow-md rounded-lg">
+                        <CardHeader className="flex-row items-center gap-4">
+                            <Bell className="w-6 h-6" />
+                            <CardTitle className="font-headline mb-0">Ajustes de Notificaciones</CardTitle>
+                        </CardHeader>
+                        <CardContent className="p-0">
+                           <SettingsItem>
+                                <div>
+                                    <Label htmlFor="reservation-reminders" className="font-medium">Recordatorios de Reserva</Label>
+                                    <p className="text-sm text-muted-foreground">Recibirás un recordatorio 1 hora antes de tu partido.</p>
+                                </div>
+                                <Switch
+                                    id="reservation-reminders"
+                                    checked={notifications.reminders}
+                                    onCheckedChange={() => setNotifications(prev => ({...prev, reminders: !prev.reminders}))}
+                                />
+                           </SettingsItem>
+                           <SettingsItem isLast>
+                                <div>
+                                    <Label htmlFor="news-promotions" className="font-medium">Novedades y Promociones</Label>
+                                    <p className="text-sm text-muted-foreground">Mantente al día con las últimas noticias del club.</p>
+                                </div>
+                                <Switch
+                                    id="news-promotions"
+                                    checked={notifications.promotions}
+                                    onCheckedChange={() => setNotifications(prev => ({...prev, promotions: !prev.promotions}))}
+                                />
+                           </SettingsItem>
+                        </CardContent>
+                     </Card>
+                     <Card className="shadow-md rounded-lg">
+                        <CardHeader className="flex-row items-center gap-4">
+                            <Info className="w-6 h-6" />
+                            <CardTitle className="font-headline mb-0">Información de la App</CardTitle>
+                        </CardHeader>
+                        <CardContent className="p-0">
+                           <SettingsItem>
+                               <p className="font-medium">Políticas de Cancelación</p>
+                               <Button variant="ghost" size="icon"><ChevronRight className="w-5 h-5 text-muted-foreground" /></Button>
+                           </SettingsItem>
+                            <SettingsItem>
+                               <p className="font-medium">Política de Privacidad</p>
+                               <Button variant="ghost" size="icon"><ChevronRight className="w-5 h-5 text-muted-foreground" /></Button>
+                           </SettingsItem>
+                           <SettingsItem isLast>
+                               <p className="font-medium">Versión de la App</p>
+                               <p className="text-sm text-muted-foreground">1.0.0 (Demo)</p>
+                           </SettingsItem>
+                        </CardContent>
+                     </Card>
+                </div>
             </TabsContent>
           </Tabs>
         </div>
