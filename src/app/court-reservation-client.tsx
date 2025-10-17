@@ -9,7 +9,7 @@ const timeSlots = [
   "09:00 - 10:30", "10:30 - 12:00", "12:00 - 13:30", "13:30 - 15:00",
   "15:00 - 16:30", "16:30 - 18:00", "18:00 - 19:30", "19:30 - 21:00"
 ];
-const padelCourts = ["Pádel Rápido", "Pádel Central", "Pádel Panorámico"];
+const padelCourts = ["CANCHA LAS MARGARITAS", "CANCHA ADCL"];
 const futbolCourts = ["Fútbol 5 A", "Fútbol 5 B"];
 
 type Availability = {
