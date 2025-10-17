@@ -38,7 +38,7 @@ const facilities = [
         description: "Reserva nuestras canchas de pádel de última generación."
     },
     {
-        icon: <FutbolIcon className="h-6 w-6 invert-colors brightness-0" />,
+        icon: <FutbolIcon className="h-6 w-6 invert-colors" />,
         title: "Fútbol",
         description: "Disfruta de un partido de fútbol 5 en césped sintético de alta calidad."
     },
@@ -130,7 +130,7 @@ export default function HomePage() {
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <div className="flex justify-center">
                 <Card className="bg-card/80 border-border/60 shadow-lg rounded-xl flex flex-col items-center justify-center p-12 text-center h-full max-w-md">
-                  <PadelRacketIcon className="h-16 w-16 text-white mb-4 invert-colors" />
+                  <PadelRacketIcon className="h-16 w-16 mb-4 invert-colors" />
                   <h3 className="font-headline text-4xl font-bold text-white">BATA PÁDEL</h3>
                 </Card>
               </div>
