@@ -13,6 +13,7 @@ import { es } from 'date-fns/locale';
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 
 const defaultTimeSlots = [
@@ -266,8 +267,8 @@ export default function CourtReservationClient({ sport }: { sport: 'padel' | 'fu
                         </DialogFooter>
                     </>
                 ) : (
-                    <div className="p-2">
-                        <div className="flex flex-col items-center text-center">
+                    <ScrollArea className="max-h-[80vh] p-2">
+                        <div className="flex flex-col items-center text-center px-4">
                             <CheckCircle className="h-12 w-12 text-green-500 mb-4" />
                             <h2 className="font-headline text-2xl font-bold">Confirma tu Reserva</h2>
                             <p className="text-muted-foreground mt-2 mb-6">Para finalizar, realiza la transferencia del depósito y sube el comprobante.</p>
@@ -290,7 +291,7 @@ export default function CourtReservationClient({ sport }: { sport: 'padel' | 'fu
                             </div>
                         </Card>
 
-                        <div className="grid w-full max-w-sm items-center gap-1.5 mb-6">
+                        <div className="grid w-full max-w-sm items-center gap-1.5 mb-6 px-4">
                             <Label htmlFor="picture">Subir Comprobante</Label>
                             <div className="flex w-full justify-center items-center">
                                 <Input id="picture" type="file" className="flex-grow" onChange={(e) => setReceipt(e.target.files ? e.target.files[0] : null)} />
@@ -300,10 +301,12 @@ export default function CourtReservationClient({ sport }: { sport: 'padel' | 'fu
                             </div>
                         </div>
 
-                        <Button type="button" className="w-full" size="lg" onClick={handleFinalize} disabled={!receipt}>
-                            Finalizar Reserva
-                        </Button>
-                    </div>
+                        <div className="px-4">
+                            <Button type="button" className="w-full" size="lg" onClick={handleFinalize} disabled={!receipt}>
+                                Finalizar Reserva
+                            </Button>
+                        </div>
+                    </ScrollArea>
                 )}
             </DialogContent>
         </Dialog>
