@@ -74,7 +74,7 @@ export default function HomePage() {
       <section className="relative h-[85vh] flex-1 bg-background">
         {heroImage && (
           <Image
-            src="https://i.imgur.com/uP2dG2j.jpeg"
+            src="https://img.freepik.com/fotos-premium/enfoque-selectivo-cuatro-pelotas-padel-cancha-padel-azul-cerca-red-concepto-deportes-raqueta_665346-48776.jpg"
             alt={heroImage.description}
             fill
             className="object-cover"
@@ -193,7 +193,7 @@ export default function HomePage() {
         </section>
       </Container>
 
-      <footer className="bg-card border-t border-border/60">
+      <footer className="bg-card/95 border-t border-border/60">
         <div className="w-full mx-auto p-4 md:py-6 flex items-center justify-between">
             <div className="flex items-center gap-2">
                 <PadelRacketIcon className="h-6 w-6 text-foreground invert-colors" />
@@ -209,3 +209,5 @@ export default function HomePage() {
     </div>
   );
 }
+
+    
