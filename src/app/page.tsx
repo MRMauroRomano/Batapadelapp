@@ -43,22 +43,22 @@ const facilities = [
         description: "Disfruta de un partido de fútbol 5 en césped sintético de alta calidad."
     },
     {
-        icon: <Trophy className="h-6 w-6 text-primary"/>,
+        icon: <Trophy className="h-6 w-6 text-white"/>,
         title: "Torneos",
         description: "Próximamente"
     },
     {
-        icon: <Coffee className="h-6 w-6 text-primary"/>,
+        icon: <Coffee className="h-6 w-6 text-white"/>,
         title: "Bar y Cafetería",
         description: "Relájate después del partido con bebidas y snacks."
     },
     {
-        icon: <Car className="h-6 w-6 text-primary"/>,
+        icon: <Car className="h-6 w-6 text-white"/>,
         title: "Estacionamiento",
         description: "Amplio estacionamiento privado y seguro para tu comodidad."
     },
     {
-        icon: <AirVent className="h-6 w-6 text-primary"/>,
+        icon: <AirVent className="h-6 w-6 text-white"/>,
         title: "Ambiente Climatizado",
         description: "Instalaciones completamente climatizadas para tu confort."
     }
@@ -83,7 +83,7 @@ export default function HomePage() {
           />
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-background/0 to-background/0" />
-        <div className="relative z-10 flex flex-col items-center justify-center h-full text-center text-primary-foreground px-4 pb-12">
+        <div className="relative z-10 flex flex-col items-center justify-center h-full text-center text-primary-foreground px-4 pb-12 pt-12">
           <h1 className="text-5xl md:text-7xl font-bold font-headline tracking-tighter text-white" style={{textShadow: '0 2px 4px rgba(0,0,0,0.5)'}}>
             BATA PÁDEL
           </h1>
@@ -112,7 +112,7 @@ export default function HomePage() {
                 <div className="grid grid-cols-3 gap-4 max-w-3xl mx-auto">
                     {facilities.map((facility, index) => (
                         <Card key={index} className="flex flex-col items-center text-center p-4 shadow-lg rounded-xl transition-transform transform hover:-translate-y-1 bg-card">
-                          <div className="bg-primary/10 p-3 rounded-full mb-3">
+                          <div className="bg-primary p-3 rounded-full mb-3">
                             {facility.icon}
                           </div>
                           <h3 className="text-md font-bold mb-1 text-white">{facility.title}</h3>
@@ -136,7 +136,7 @@ export default function HomePage() {
               </div>
               <div className="text-center lg:text-left">
                 <div className="inline-block p-3 rounded-full bg-primary/10 mb-4">
-                  <Users className="h-8 w-8 text-primary" />
+                  <Users className="h-8 w-8 text-white" />
                 </div>
                 <h2 className="font-headline text-3xl md:text-4xl font-bold tracking-tight">Quiénes Somos</h2>
                 <p className="text-muted-foreground mt-4 max-w-xl mx-auto lg:mx-0">
@@ -160,14 +160,14 @@ export default function HomePage() {
               <div className="order-2 lg:order-1">
                    <div className="text-center lg:text-left">
                     <div className="inline-block p-3 rounded-full bg-primary/10 mb-4">
-                      <MapPin className="h-8 w-8 text-primary" />
+                      <MapPin className="h-8 w-8 text-white" />
                     </div>
                     <h2 className="font-headline text-3xl md:text-4xl font-bold tracking-tight">¿Dónde Encontrarnos?</h2>
                     <p className="text-muted-foreground mt-4 max-w-xl mx-auto lg:mx-0">
                       Estamos ubicados en Luque, Córdoba, con fácil acceso y estacionamiento.
                     </p>
                     <div className="mt-6 flex items-center justify-center lg:justify-start gap-3">
-                      <MapPin className="h-5 w-5 text-primary" />
+                      <MapPin className="h-5 w-5 text-white" />
                       <span className="font-medium">Los Inmigrantes - Tomas Cuello, Luque, Córdoba</span>
                     </div>
                     <Button asChild variant="outline" className="mt-6">
