@@ -283,9 +283,10 @@ export default function CourtReservationClient({ sport }: { sport: 'padel' | 'fu
                         <Card className="p-6 mb-6">
                             <h3 className="font-headline text-lg font-semibold mb-4">Datos para la Transferencia</h3>
                             <div className="space-y-4">
-                                <TransferData label="Banco" value="Banco Ficticio S.A." />
-                                <TransferData label="CBU" value="0001112223334445556667" />
-                                <TransferData label="Alias" value="BATA.PADEL.CLUB" />
+                                <TransferData label="Banco" value="Mercado Pago" />
+                                <TransferData label="CVU" value="0000003100043930426041" />
+                                <TransferData label="Alias" value="batapadel.mp" />
+                                <TransferData label="Nombre" value="Adrian Alberto Perrone" />
                             </div>
                         </Card>
 
