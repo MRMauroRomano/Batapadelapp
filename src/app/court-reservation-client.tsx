@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect } from "react";
@@ -11,7 +10,7 @@ const timeSlots = [
   "15:00 - 16:30", "16:30 - 18:00", "18:00 - 19:30", "19:30 - 21:00"
 ];
 const padelCourts = ["CANCHA LAS MARGARITAS", "CANCHA ADCL"];
-const futbolCourts = ["cancha futbol adcl"];
+const futbolCourts = ["CANCHA DE FUTBOL 5 ADCL"];
 
 type SlotStatus = 'available' | 'booked' | 'fixed';
 
@@ -49,7 +48,7 @@ export default function CourtReservationClient({ sport }: { sport: 'padel' | 'fu
     }, 300); // Simulate network delay
 
     return () => clearTimeout(timer);
-  }, [date, courts]);
+  }, [date, sport]);
   
   const getButtonVariant = (status: SlotStatus) => {
     switch (status) {
