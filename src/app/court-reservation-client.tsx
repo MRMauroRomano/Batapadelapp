@@ -132,8 +132,9 @@ export default function CourtReservationClient({ sport }: { sport: 'padel' | 'fu
   };
 
   useEffect(() => {
+    // This will only run on the client, after initial hydration
     setDate(new Date());
-  }, []);
+  }, []); // Empty dependency array ensures this runs once on mount
 
   useEffect(() => {
     if (!date) return;
@@ -183,8 +184,7 @@ export default function CourtReservationClient({ sport }: { sport: 'padel' | 'fu
 
   const handleFinalize = () => {
     toast({
-        title: "¡Reserva completada!",
-        description: "Tu reserva ha sido registrada y está pendiente de confirmación de pago.",
+        description: "Su reserva ha sido registrada.",
     });
     setReservationConfirmed(true);
   }
@@ -393,3 +393,5 @@ export default function CourtReservationClient({ sport }: { sport: 'padel' | 'fu
     </>
   );
 }
+
+    
