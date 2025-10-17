@@ -95,7 +95,7 @@ function WhatsAppIcon(props: React.SVGProps<SVGSVGElement>) {
 }
 
 export default function CourtReservationClient({ sport }: { sport: 'padel' | 'futbol' }) {
-  const [date, setDate] = useState<Date | undefined>(new Date());
+  const [date, setDate] = useState<Date | undefined>(undefined);
   const [availability, setAvailability] = useState<Availability>({});
   const [loading, setLoading] = useState(true);
   const [selectedSlot, setSelectedSlot] = useState<SelectedSlot | null>(null);
@@ -132,6 +132,11 @@ export default function CourtReservationClient({ sport }: { sport: 'padel' | 'fu
   };
 
   useEffect(() => {
+    setDate(new Date());
+  }, []);
+
+  useEffect(() => {
+    if (!date) return;
     setLoading(true);
     // Simulate fetching availability for the selected date
     const timer = setTimeout(() => {
@@ -388,5 +393,3 @@ export default function CourtReservationClient({ sport }: { sport: 'padel' | 'fu
     </>
   );
 }
-
-    
