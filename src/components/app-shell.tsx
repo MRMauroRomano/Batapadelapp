@@ -49,7 +49,7 @@ function PadelRacketIcon({className}: {className?: string}) {
 
 export const Container = ({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) => (
   <div
-    className={cn("mx-auto w-full max-w-7xl", className)}
+    className={cn("mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8", className)}
     {...props}
   />
 );
@@ -66,10 +66,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <div className="flex items-center justify-start">
                 <Link
                     href="#"
-                    className="flex items-center gap-2 text-lg font-semibold md:text-base"
+                    className="flex items-center gap-2 text-lg font-semibold"
                   >
                     <PadelRacketIcon className="invert-colors" />
-                    <span className="font-headline hidden md:inline-block">BATA PÁDEL</span>
+                    <span className="font-headline">BATA PÁDEL</span>
                 </Link>
             </div>
 
@@ -121,7 +121,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   </SheetContent>
                 </Sheet>
 
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 ml-4">
                     <Button variant="ghost" size="icon" className="hidden md:inline-flex">
                         <Bell className="h-5 w-5" />
                         <span className="sr-only">Notificaciones</span>
@@ -149,7 +149,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </div>
         </div>
       </header>
-      <main className="flex flex-1 flex-col">{children}</main>
+      <main className="flex flex-1 flex-col bg-background">{children}</main>
     </div>
   );
 }
