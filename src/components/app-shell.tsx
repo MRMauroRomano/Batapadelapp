@@ -149,7 +149,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </div>
         </div>
       </header>
-      <main className="flex flex-1 flex-col gap-4 p-0 lg:gap-6 lg:p-0">{children}</main>
+      <main className="flex flex-1 flex-col">{children}</main>
     </div>
   );
 }
