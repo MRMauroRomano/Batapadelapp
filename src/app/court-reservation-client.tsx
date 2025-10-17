@@ -18,6 +18,13 @@ const margaritasTimeSlots = [
   "19:00 - 20:30", "20:30 - 22:00", "22:00 - 23:30", "23:30 - 01:00"
 ];
 
+const futbolTimeSlots = [
+  "13:00 - 14:00", "14:00 - 15:00", "15:00 - 16:00", "16:00 - 17:00",
+  "17:00 - 18:00", "18:00 - 19:00", "19:00 - 20:00", "20:00 - 21:00",
+  "21:00 - 22:00", "22:00 - 23:00", "23:00 - 00:00"
+];
+
+
 const padelCourts = ["CANCHA LAS MARGARITAS", "CANCHA ADCL"];
 const futbolCourts = ["CANCHA DE FUTBOL 5 ADCL"];
 
@@ -37,6 +44,9 @@ export default function CourtReservationClient({ sport }: { sport: 'padel' | 'fu
   const getTimeSlotsForCourt = (courtName: string) => {
     if (courtName === "CANCHA LAS MARGARITAS") {
       return margaritasTimeSlots;
+    }
+    if (courtName === "CANCHA DE FUTBOL 5 ADCL") {
+        return futbolTimeSlots;
     }
     return defaultTimeSlots;
   };
@@ -139,9 +149,9 @@ export default function CourtReservationClient({ sport }: { sport: 'padel' | 'fu
                         key={time}
                         variant={getButtonVariant(status)}
                         disabled={status !== 'available'}
-                        className={cn("flex-col h-auto py-2 text-white", 
-                            status === 'available' ? 'bg-blue-400/80 hover:bg-blue-400' :
-                            status === 'booked' ? 'bg-red-500/80 hover:bg-red-500' : 
+                        className={cn("flex-col h-auto py-2", 
+                            status === 'available' ? 'bg-blue-400/80 hover:bg-blue-400 text-white' :
+                            status === 'booked' ? 'bg-red-500/80 hover:bg-red-500 text-white' : 
                             status === 'fixed' ? 'bg-white text-black hover:bg-gray-200' : ''
                         )}
                       >
