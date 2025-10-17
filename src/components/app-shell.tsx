@@ -1,8 +1,10 @@
+
 "use client";
 
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
+import { useState } from "react";
 import {
   Bell,
   CalendarDays,
@@ -57,6 +59,11 @@ export const Container = ({ className, ...props }: React.HTMLAttributes<HTMLDivE
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  const handleLinkClick = () => {
+    setIsMobileMenuOpen(false);
+  };
 
   return (
     <div className="flex min-h-screen w-full flex-col">
@@ -65,7 +72,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             {/* Left Section - Logo */}
             <div className="flex items-center justify-start">
                 <Link
-                    href="#"
+                    href="/"
                     className="flex items-center gap-2 text-lg font-semibold"
                   >
                     <PadelRacketIcon className="invert-colors" />
@@ -88,7 +95,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             
             {/* Right Section - Mobile Menu & User Actions */}
             <div className="flex items-center justify-end flex-grow md:flex-grow-0">
-                <Sheet>
+                <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
                   <SheetTrigger asChild>
                     <Button
                       variant="outline"
@@ -102,7 +109,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   <SheetContent side="left">
                     <nav className="grid gap-6 text-lg font-medium">
                       <Link
-                        href="#"
+                        href="/"
+                        onClick={handleLinkClick}
                         className="flex items-center gap-2 text-lg font-semibold"
                       >
                         <PadelRacketIcon className="invert-colors" />
@@ -112,6 +120,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                         <Link
                             key={item.href}
                             href={item.href}
+                            onClick={handleLinkClick}
                             className={`transition-colors hover:text-foreground ${pathname === item.href ? 'text-foreground' : 'text-muted-foreground'}`}
                         >
                             {item.label}
@@ -149,7 +158,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </div>
         </div>
       </header>
-      <main className="flex flex-1 flex-col bg-background">{children}</main>
+      <main className="flex flex-1 flex-col bg-background p-4 sm:p-6 lg:p-8">{children}</main>
     </div>
   );
 }
