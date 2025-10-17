@@ -9,7 +9,8 @@ import { cn } from "@/lib/utils";
 
 const defaultTimeSlots = [
   "09:00 - 10:30", "10:30 - 12:00", "12:00 - 13:30", "13:30 - 15:00",
-  "15:00 - 16:30", "16:30 - 18:00", "18:00 - 19:30", "19:30 - 21:00"
+  "15:00 - 16:30", "16:30 - 18:00", "18:00 - 19:30", "19:30 - 21:00",
+  "21:00 - 22:30", "22:30 - 00:00"
 ];
 
 const margaritasTimeSlots = [
@@ -138,9 +139,9 @@ export default function CourtReservationClient({ sport }: { sport: 'padel' | 'fu
                         key={time}
                         variant={getButtonVariant(status)}
                         disabled={status !== 'available'}
-                        className={cn("flex-col h-auto py-2", 
-                            status === 'available' ? 'bg-blue-400/80 text-white hover:bg-blue-400' :
-                            status === 'booked' ? 'bg-red-500/80 text-white hover:bg-red-500' : 
+                        className={cn("flex-col h-auto py-2 text-white", 
+                            status === 'available' ? 'bg-blue-400/80 hover:bg-blue-400' :
+                            status === 'booked' ? 'bg-red-500/80 hover:bg-red-500' : 
                             status === 'fixed' ? 'bg-white text-black hover:bg-gray-200' : ''
                         )}
                       >
