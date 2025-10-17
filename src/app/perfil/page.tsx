@@ -36,8 +36,8 @@ const historyReservations = [
 export default function PerfilPage() {
   return (
     <div className="p-4 sm:p-6 flex flex-col gap-8">
-      <div className="grid gap-6 md:grid-cols-3">
-        <Card className="md:col-span-1 shadow-md rounded-lg">
+      <div className="grid gap-6 lg:grid-cols-3">
+        <Card className="lg:col-span-1 shadow-md rounded-lg">
           <CardHeader className="flex flex-col items-center text-center p-6">
             <Avatar className="w-24 h-24 mb-4 border-2 border-primary">
               <AvatarImage src={userAvatar?.imageUrl} data-ai-hint="person portrait" />
@@ -53,7 +53,7 @@ export default function PerfilPage() {
              <Button variant="outline" className="w-full">Editar Perfil</Button>
           </CardFooter>
         </Card>
-        <div className="md:col-span-2">
+        <div className="lg:col-span-2">
           <Tabs defaultValue="upcoming" className="w-full">
             <TabsList className="grid w-full grid-cols-2">
               <TabsTrigger value="upcoming">Próximas Reservas</TabsTrigger>
@@ -66,7 +66,26 @@ export default function PerfilPage() {
                   <CardDescription>Tus próximas reservas de canchas y torneos.</CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <Table>
+                  {/* Mobile View */}
+                  <div className="space-y-4 md:hidden">
+                    {upcomingReservations.map((res) => (
+                      <Card key={res.id} className="p-4">
+                        <div className="flex justify-between items-start">
+                          <div>
+                            <p className="font-medium">{res.detail}</p>
+                            <p className="text-sm text-muted-foreground">{res.date} - {res.time}</p>
+                          </div>
+                          <Badge variant="secondary">{res.type}</Badge>
+                        </div>
+                        <div className="mt-4">
+                          <Button variant="destructive" size="sm" className="w-full">Cancelar</Button>
+                        </div>
+                      </Card>
+                    ))}
+                  </div>
+
+                  {/* Desktop View */}
+                  <Table className="hidden md:table">
                     <TableHeader>
                       <TableRow>
                         <TableHead>Tipo</TableHead>
@@ -100,7 +119,25 @@ export default function PerfilPage() {
                   <CardDescription>Tus reservas pasadas.</CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <Table>
+                   {/* Mobile View */}
+                  <div className="space-y-4 md:hidden">
+                    {historyReservations.map((res) => (
+                      <Card key={res.id} className="p-4">
+                        <div className="flex justify-between items-center">
+                          <div>
+                            <p className="font-medium">{res.detail}</p>
+                            <p className="text-sm text-muted-foreground">{res.date}</p>
+                          </div>
+                          <Badge variant={res.status === "Cancelado" ? "destructive" : "outline"}>
+                            {res.status}
+                          </Badge>
+                        </div>
+                      </Card>
+                    ))}
+                  </div>
+
+                  {/* Desktop View */}
+                  <Table className="hidden md:table">
                     <TableHeader>
                       <TableRow>
                         <TableHead>Detalle</TableHead>
