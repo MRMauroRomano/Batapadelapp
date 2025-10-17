@@ -171,7 +171,7 @@ export default function HomePage() {
                       <span className="font-medium">Los Inmigrantes - Tomas Cuello, Luque, Córdoba</span>
                     </div>
                     <Button asChild variant="outline" className="mt-6">
-                      <Link href="#">
+                      <Link href="https://www.google.com/maps/search/?api=1&query=-31.654506109376207,-63.336864933513" target="_blank" rel="noopener noreferrer">
                         Ver Ubicación <MapPin className="ml-2 h-4 w-4" />
                       </Link>
                     </Button>
