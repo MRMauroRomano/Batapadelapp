@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Calendar } from "@/components/ui/calendar";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 
 const timeSlots = [
   "09:00 - 10:30", "10:30 - 12:00", "12:00 - 13:30", "13:30 - 15:00",
@@ -48,7 +49,7 @@ export default function CourtReservationClient({ sport }: { sport: 'padel' | 'fu
     }, 300); // Simulate network delay
 
     return () => clearTimeout(timer);
-  }, [date, sport]);
+  }, [date, sport, courts]);
   
   const getButtonVariant = (status: SlotStatus) => {
     switch (status) {
@@ -57,7 +58,7 @@ export default function CourtReservationClient({ sport }: { sport: 'padel' | 'fu
       case 'booked':
         return 'destructive';
       case 'fixed':
-        return 'secondary';
+        return 'outline';
       default:
         return 'secondary';
     }
@@ -121,7 +122,11 @@ export default function CourtReservationClient({ sport }: { sport: 'padel' | 'fu
                         key={time}
                         variant={getButtonVariant(status)}
                         disabled={status !== 'available'}
-                        className="flex-col h-auto py-2 text-white"
+                        className={cn("flex-col h-auto py-2", 
+                            status === 'available' ? 'bg-blue-400/80 text-white hover:bg-blue-400' :
+                            status === 'booked' ? 'bg-red-500/80 text-white hover:bg-red-500' : 
+                            status === 'fixed' ? 'bg-white text-black hover:bg-gray-200' : ''
+                        )}
                       >
                         <span className="font-semibold text-sm">{time}</span>
                         <span className="text-xs">
