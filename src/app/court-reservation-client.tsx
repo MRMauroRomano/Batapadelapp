@@ -7,9 +7,12 @@ import { Calendar } from "@/components/ui/calendar";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, CheckCircle, Clipboard, Upload } from "lucide-react";
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { useToast } from "@/hooks/use-toast";
 
 
 const defaultTimeSlots = [
@@ -45,11 +48,37 @@ type SelectedSlot = {
     date: Date;
 }
 
+const TransferData = ({ label, value }: { label: string, value: string }) => {
+    const { toast } = useToast();
+
+    const copyToClipboard = () => {
+        navigator.clipboard.writeText(value);
+        toast({
+            title: "Copiado!",
+            description: `${label} copiado al portapapeles.`,
+        })
+    };
+
+    return (
+        <div className="flex items-center justify-between">
+            <div>
+                <p className="text-sm text-muted-foreground">{label}</p>
+                <p className="font-mono font-semibold">{value}</p>
+            </div>
+            <Button variant="ghost" size="icon" onClick={copyToClipboard}>
+                <Clipboard className="h-4 w-4" />
+            </Button>
+        </div>
+    )
+}
+
 export default function CourtReservationClient({ sport }: { sport: 'padel' | 'futbol' }) {
   const [date, setDate] = useState<Date | undefined>(new Date());
   const [availability, setAvailability] = useState<Availability>({});
   const [loading, setLoading] = useState(true);
   const [selectedSlot, setSelectedSlot] = useState<SelectedSlot | null>(null);
+  const [showPayment, setShowPayment] = useState(false);
+  const { toast } = useToast();
 
   const courts = sport === 'padel' ? padelCourts : futbolCourts;
   
@@ -93,8 +122,26 @@ export default function CourtReservationClient({ sport }: { sport: 'padel' | 'fu
   const handleSlotClick = (court: string, time: string, status: SlotStatus) => {
     if (status === 'available' && date) {
       setSelectedSlot({ court, time, date });
+      setShowPayment(false);
     }
   };
+
+  const handleCloseDialog = () => {
+    setSelectedSlot(null);
+    setShowPayment(false);
+  }
+
+  const handleConfirmReservation = () => {
+    setShowPayment(true);
+  }
+
+  const handleFinalize = () => {
+    toast({
+        title: "¡Reserva completada!",
+        description: "Tu reserva ha sido registrada y está pendiente de confirmación de pago.",
+    });
+    handleCloseDialog();
+  }
 
   const getButtonVariant = (status: SlotStatus) => {
     switch (status) {
@@ -194,25 +241,67 @@ export default function CourtReservationClient({ sport }: { sport: 'padel' | 'fu
         </div>
         </div>
 
-        <Dialog open={!!selectedSlot} onOpenChange={(isOpen) => !isOpen && setSelectedSlot(null)}>
-            <DialogContent className="sm:max-w-md">
-                <DialogHeader>
-                <DialogTitle className="text-center font-headline text-2xl">Tu Reserva</DialogTitle>
-                </DialogHeader>
-                <div className="py-4 text-center">
-                    {selectedSlot && (
-                        <>
-                           <p className="text-muted-foreground">{formatSelectedDate(selectedSlot.date)}</p>
-                           <p className="text-lg font-bold mt-1">Hora: {selectedSlot.time.split(' ')[0]}</p>
-                           <p className="text-muted-foreground mt-1">Cancha: {selectedSlot.court}</p>
-                        </>
-                    )}
-                </div>
-                <DialogFooter>
-                    <Button type="button" className="w-full" size="lg" onClick={() => setSelectedSlot(null)}>
-                        Confirmar Reserva <ArrowRight className="ml-2 h-5 w-5" />
-                    </Button>
-                </DialogFooter>
+        <Dialog open={!!selectedSlot} onOpenChange={(isOpen) => !isOpen && handleCloseDialog()}>
+            <DialogContent className="sm:max-w-lg">
+                {!showPayment ? (
+                    <>
+                        <DialogHeader>
+                        <DialogTitle className="text-center font-headline text-2xl">Tu Reserva</DialogTitle>
+                        </DialogHeader>
+                        <div className="py-4 text-center">
+                            {selectedSlot && (
+                                <>
+                                <p className="text-muted-foreground">{formatSelectedDate(selectedSlot.date)}</p>
+                                <p className="text-lg font-bold mt-1">Hora: {selectedSlot.time.split(' ')[0]}</p>
+                                <p className="text-muted-foreground mt-1">Cancha: {selectedSlot.court}</p>
+                                </>
+                            )}
+                        </div>
+                        <DialogFooter>
+                            <Button type="button" className="w-full" size="lg" onClick={handleConfirmReservation}>
+                                Confirmar Reserva <ArrowRight className="ml-2 h-5 w-5" />
+                            </Button>
+                        </DialogFooter>
+                    </>
+                ) : (
+                    <div className="p-2">
+                        <div className="flex flex-col items-center text-center">
+                            <CheckCircle className="h-12 w-12 text-green-500 mb-4" />
+                            <h2 className="font-headline text-2xl font-bold">Confirma tu Reserva</h2>
+                            <p className="text-muted-foreground mt-2 mb-6">Para finalizar, realiza la transferencia del depósito y sube el comprobante.</p>
+                        </div>
+
+                        <Card className="bg-muted/50 p-6 mb-6">
+                            <div className="text-center">
+                                <p className="text-sm text-muted-foreground">Valor de la Seña</p>
+                                <p className="text-3xl font-bold text-primary">5000 ARS</p>
+                            </div>
+                        </Card>
+                        
+                        <Card className="p-6 mb-6">
+                            <h3 className="font-headline text-lg font-semibold mb-4">Datos para la Transferencia</h3>
+                            <div className="space-y-4">
+                                <TransferData label="Banco" value="Banco Ficticio S.A." />
+                                <TransferData label="CBU" value="0001112223334445556667" />
+                                <TransferData label="Alias" value="BATA.PADEL.CLUB" />
+                            </div>
+                        </Card>
+
+                        <div className="grid w-full max-w-sm items-center gap-1.5 mb-6">
+                            <Label htmlFor="picture">Subir Comprobante</Label>
+                            <div className="flex w-full justify-center items-center">
+                                <Input id="picture" type="file" className="flex-grow" />
+                                <Button type="submit" size="icon" variant="outline" className="ml-2">
+                                    <Upload className="h-4 w-4" />
+                                </Button>
+                            </div>
+                        </div>
+
+                        <Button type="button" className="w-full" size="lg" onClick={handleFinalize}>
+                            Finalizar Reserva
+                        </Button>
+                    </div>
+                )}
             </DialogContent>
         </Dialog>
     </>
