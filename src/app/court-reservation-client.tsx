@@ -2,6 +2,8 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Calendar } from "@/components/ui/calendar";
 import { Button } from "@/components/ui/button";
@@ -73,14 +75,35 @@ const TransferData = ({ label, value }: { label: string, value: string }) => {
     )
 }
 
+function WhatsAppIcon(props: React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      {...props}
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+    </svg>
+  );
+}
+
 export default function CourtReservationClient({ sport }: { sport: 'padel' | 'futbol' }) {
   const [date, setDate] = useState<Date | undefined>(new Date());
   const [availability, setAvailability] = useState<Availability>({});
   const [loading, setLoading] = useState(true);
   const [selectedSlot, setSelectedSlot] = useState<SelectedSlot | null>(null);
   const [showPayment, setShowPayment] = useState(false);
+  const [reservationConfirmed, setReservationConfirmed] = useState(false);
   const [receipt, setReceipt] = useState<File | null>(null);
   const { toast } = useToast();
+  const router = useRouter();
 
   const courts = sport === 'padel' ? padelCourts : futbolCourts;
   
@@ -132,6 +155,7 @@ export default function CourtReservationClient({ sport }: { sport: 'padel' | 'fu
     setSelectedSlot(null);
     setShowPayment(false);
     setReceipt(null);
+    setReservationConfirmed(false);
   }
 
   const handleConfirmReservation = () => {
@@ -143,8 +167,15 @@ export default function CourtReservationClient({ sport }: { sport: 'padel' | 'fu
         title: "¡Reserva completada!",
         description: "Tu reserva ha sido registrada y está pendiente de confirmación de pago.",
     });
-    handleCloseDialog();
+    setReservationConfirmed(true);
   }
+
+  const handleNotifyOwner = () => {
+    if (!selectedSlot) return;
+    const message = `¡Hola! Acabo de hacer una reserva para el día ${formatSelectedDate(selectedSlot.date)} a las ${selectedSlot.time.split(' ')[0]}hs en la cancha ${selectedSlot.court}. Adjunté el comprobante de pago en la app. ¡Gracias!`;
+    const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, '_blank');
+  };
 
   const getButtonVariant = (status: SlotStatus) => {
     switch (status) {
@@ -246,7 +277,37 @@ export default function CourtReservationClient({ sport }: { sport: 'padel' | 'fu
 
         <Dialog open={!!selectedSlot} onOpenChange={(isOpen) => !isOpen && handleCloseDialog()}>
             <DialogContent className="sm:max-w-lg">
-                {!showPayment ? (
+                {reservationConfirmed && selectedSlot ? (
+                    <div className="flex flex-col items-center text-center p-4">
+                        <CheckCircle className="h-16 w-16 text-green-500 mb-4" />
+                        <h2 className="font-headline text-2xl font-bold">¡Reserva Confirmada! (Demo)</h2>
+                        <p className="text-muted-foreground mt-2 mb-6">Tu reserva ha sido registrada exitosamente. ¡A jugar!</p>
+                        
+                        <Card className="w-full text-left p-4 bg-muted/50 mb-6">
+                            <CardHeader className="p-2">
+                                <CardTitle className="text-lg">Detalles de la Reserva</CardTitle>
+                            </CardHeader>
+                            <CardContent className="space-y-2 p-2 text-sm">
+                                <p><span className="font-semibold">Cancha:</span> {selectedSlot.court}</p>
+                                <p><span className="font-semibold">Fecha:</span> {formatSelectedDate(selectedSlot.date)}</p>
+                                <p><span className="font-semibold">Hora:</span> {selectedSlot.time.split(' ')[0]}hs</p>
+                            </CardContent>
+                        </Card>
+
+                        <div className="w-full space-y-2">
+                           <Button className="w-full bg-green-600 hover:bg-green-700" onClick={handleNotifyOwner}>
+                                <WhatsAppIcon className="mr-2 h-5 w-5" />
+                                Notificar al Dueño por WhatsApp
+                            </Button>
+                             <Button variant="outline" className="w-full" onClick={() => router.push('/perfil')}>
+                                Ver mis reservas
+                            </Button>
+                            <Button variant="outline" className="w-full" onClick={() => router.push('/')}>
+                                Volver al Inicio
+                            </Button>
+                        </div>
+                    </div>
+                ) : !showPayment ? (
                     <>
                         <DialogHeader>
                         <DialogTitle className="text-center font-headline text-2xl">Tu Reserva</DialogTitle>
@@ -313,3 +374,5 @@ export default function CourtReservationClient({ sport }: { sport: 'padel' | 'fu
     </>
   );
 }
+
+    
