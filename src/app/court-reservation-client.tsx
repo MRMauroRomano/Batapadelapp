@@ -184,7 +184,7 @@ export default function CourtReservationClient({ sport }: { sport: 'padel' | 'fu
 
   const handleFinalize = () => {
     toast({
-        description: "Su reserva ha sido registrada.",
+        description: "Su reserva ha sido registrada",
     });
     setReservationConfirmed(true);
   }
@@ -192,7 +192,7 @@ export default function CourtReservationClient({ sport }: { sport: 'padel' | 'fu
   const handleNotifyOwner = () => {
     if (!selectedSlot) return;
     const message = `¡Hola! Acabo de hacer una reserva para el día ${formatSelectedDate(selectedSlot.date)} a las ${selectedSlot.time.split(' ')[0]}hs en la cancha ${selectedSlot.court}. Adjunté el comprobante de pago en la app. ¡Gracias!`;
-    const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
+    const whatsappUrl = `https://wa.me/3573501440?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, '_blank');
   };
 
