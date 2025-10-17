@@ -14,7 +14,7 @@ const defaultTimeSlots = [
 
 const margaritasTimeSlots = [
   "14:30 - 16:00", "16:00 - 17:30", "17:30 - 19:00",
-  "19:00 - 20:30", "20:30 - 22:00", "22:00 - 23:30"
+  "19:00 - 20:30", "20:30 - 22:00", "22:00 - 23:30", "23:30 - 01:00"
 ];
 
 const padelCourts = ["CANCHA LAS MARGARITAS", "CANCHA ADCL"];
