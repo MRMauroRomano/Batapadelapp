@@ -47,6 +47,54 @@
       "description": "Outside of the padel club building",
       "imageUrl": "https://i.imgur.com/kSST5aI.png",
       "imageHint": "building exterior"
+    },
+    {
+      "id": "gallery-1",
+      "description": "Padel court at night",
+      "imageUrl": "https://images.unsplash.com/photo-1570985747980-faca51b3cb8a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwYWRlbCUyMGNvdXJ0JTIwbmlnaHR8ZW58MHx8fHwxNzYwNzQzMTA1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "padel court night"
+    },
+    {
+      "id": "gallery-2",
+      "description": "People playing padel",
+      "imageUrl": "https://images.unsplash.com/photo-1748112201347-2b4a76b8b33a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwYWRlbCUyMHBsYXllcnN8ZW58MHx8fHwxNzYwNzQzMTA1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "padel players"
+    },
+    {
+      "id": "gallery-3",
+      "description": "Bar and cafeteria area",
+      "imageUrl": "https://images.unsplash.com/photo-1748802634023-3b88d656060c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjbHViJTIwY2FmZXRlcmlhfGVufDB8fHx8MTc2MDc0MzEwNXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "club cafeteria"
+    },
+    {
+      "id": "gallery-4",
+      "description": "Exterior of the complex",
+      "imageUrl": "https://images.unsplash.com/photo-1635842906228-2a76cd0e7e11?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxzcG9ydHMlMjBjb21wbGV4fGVufDB8fHx8MTc2MDc0MzEwNXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "sports complex"
+    },
+    {
+      "id": "gallery-5",
+      "description": "Close-up of a padel racket and ball",
+      "imageUrl": "https://images.unsplash.com/photo-1672223303531-84de406fb2d9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxwYWRlbCUyMHJhY2tldHxlbnwwfHx8fDE3NjA3NDMxMDV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "padel racket"
+    },
+    {
+      "id": "gallery-6",
+      "description": "People socializing at the club",
+      "imageUrl": "https://images.unsplash.com/photo-1511376979163-f804dff7ad7b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxwZW9wbGUlMjB0YWxraW5nfGVufDB8fHx8MTc2MDc0MDU4Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "people talking"
+    },
+    {
+      "id": "gallery-7",
+      "description": "Futbol 5 court",
+      "imageUrl": "https://images.unsplash.com/photo-1546608235-3310a2494cdf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzb2NjZXIlMjBmaWVsZHxlbnwwfHx8fDE3NjA3MzMxNjZ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "soccer field"
+    },
+    {
+      "id": "gallery-8",
+      "description": "View from inside a court",
+      "imageUrl": "https://images.unsplash.com/photo-1647109196516-fdecf92826f2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb3VydCUyMHBlcnNwZWN0aXZlfGVufDB8fHx8MTc2MDc0MzEwNXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "court perspective"
     }
   ]
 }
