@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect } from "react";
@@ -12,8 +13,10 @@ const timeSlots = [
 const padelCourts = ["CANCHA LAS MARGARITAS", "CANCHA ADCL"];
 const futbolCourts = ["cancha futbol adcl"];
 
+type SlotStatus = 'available' | 'booked' | 'fixed';
+
 type Availability = {
-  [court: string]: { [time: string]: boolean };
+  [court: string]: { [time: string]: SlotStatus };
 };
 
 export default function CourtReservationClient({ sport }: { sport: 'padel' | 'futbol' }) {
@@ -31,7 +34,14 @@ export default function CourtReservationClient({ sport }: { sport: 'padel' | 'fu
       courts.forEach(court => {
         newAvailability[court] = {};
         timeSlots.forEach(time => {
-          newAvailability[court][time] = Math.random() > 0.4;
+            const random = Math.random();
+            if (random < 0.33) {
+                newAvailability[court][time] = 'fixed';
+            } else if (random < 0.66) {
+                newAvailability[court][time] = 'booked';
+            } else {
+                newAvailability[court][time] = 'available';
+            }
         });
       });
       setAvailability(newAvailability);
@@ -40,6 +50,32 @@ export default function CourtReservationClient({ sport }: { sport: 'padel' | 'fu
 
     return () => clearTimeout(timer);
   }, [date, courts]);
+  
+  const getButtonVariant = (status: SlotStatus) => {
+    switch (status) {
+      case 'available':
+        return 'default';
+      case 'booked':
+        return 'destructive';
+      case 'fixed':
+        return 'secondary';
+      default:
+        return 'secondary';
+    }
+  };
+  
+  const getButtonText = (status: SlotStatus) => {
+      switch (status) {
+          case 'available':
+            return 'Disponible';
+          case 'booked':
+            return 'Reservado';
+          case 'fixed':
+            return 'Fijo';
+          default:
+            return 'No disponible';
+      }
+  };
 
   return (
     <div className="grid lg:grid-cols-3 gap-8 mt-6">
@@ -80,17 +116,17 @@ export default function CourtReservationClient({ sport }: { sport: 'padel' | 'fu
               <CardContent>
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
                   {timeSlots.map((time) => {
-                    const isAvailable = availability[court]?.[time] ?? false;
+                    const status = availability[court]?.[time] ?? 'booked';
                     return (
                       <Button
                         key={time}
-                        variant={isAvailable ? "default" : "destructive"}
-                        disabled={!isAvailable}
-                        className={`flex-col h-auto py-2 text-white ${isAvailable ? 'bg-blue-400 hover:bg-blue-500' : 'bg-red-500 hover:bg-red-600'}`}
+                        variant={getButtonVariant(status)}
+                        disabled={status !== 'available'}
+                        className="flex-col h-auto py-2 text-white"
                       >
                         <span className="font-semibold text-sm">{time}</span>
                         <span className="text-xs">
-                          {isAvailable ? "Disponible" : "Reservado"}
+                          {getButtonText(status)}
                         </span>
                       </Button>
                     );
