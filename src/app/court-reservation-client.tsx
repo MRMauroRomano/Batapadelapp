@@ -117,6 +117,20 @@ export default function CourtReservationClient({ sport }: { sport: 'padel' | 'fu
     return defaultTimeSlots;
   };
 
+  const getDepositPrice = (courtName: string | undefined) => {
+    if (!courtName) return 0;
+    if (courtName === "CANCHA LAS MARGARITAS") {
+        return 5000;
+    }
+    if (courtName === "CANCHA ADCL") {
+        return 3000;
+    }
+    if (courtName === "CANCHA DE FUTBOL 5 ADCL") {
+        return 3000;
+    }
+    return 0;
+  };
+
   useEffect(() => {
     setLoading(true);
     // Simulate fetching availability for the selected date
@@ -338,7 +352,7 @@ export default function CourtReservationClient({ sport }: { sport: 'padel' | 'fu
                         <Card className="bg-muted/50 p-6 mb-6">
                             <div className="text-center">
                                 <p className="text-sm text-muted-foreground">Valor de la Seña</p>
-                                <p className="text-3xl font-bold text-primary">5000 ARS</p>
+                                <p className="text-3xl font-bold text-primary">{getDepositPrice(selectedSlot?.court)} ARS</p>
                             </div>
                         </Card>
                         
