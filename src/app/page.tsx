@@ -83,7 +83,7 @@ export default function HomePage() {
           />
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-background/0 to-background/0" />
-        <div className="relative z-10 flex flex-col items-center justify-center h-full text-center text-primary-foreground px-4 pb-12 pt-12">
+        <div className="relative z-10 flex flex-col items-center justify-center h-full text-center text-primary-foreground px-4 pb-12 pt-20">
           <h1 className="text-5xl md:text-7xl font-bold font-headline tracking-tighter text-white" style={{textShadow: '0 2px 4px rgba(0,0,0,0.5)'}}>
             BATA PÁDEL
           </h1>
@@ -130,8 +130,8 @@ export default function HomePage() {
             <div className="grid lg:grid-cols-2 gap-12 items-center">
               <div className="flex justify-center">
                 <Card className="bg-card/80 border-border/60 shadow-lg rounded-xl flex flex-col items-center justify-center p-12 text-center h-full max-w-md">
-                  <PadelRacketIcon className="h-16 w-16 text-primary mb-4" />
-                  <h3 className="font-headline text-4xl font-bold text-primary">BATA PÁDEL</h3>
+                  <PadelRacketIcon className="h-16 w-16 text-white mb-4 invert-colors" />
+                  <h3 className="font-headline text-4xl font-bold text-white">BATA PÁDEL</h3>
                 </Card>
               </div>
               <div className="text-center lg:text-left">
