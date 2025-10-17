@@ -78,6 +78,7 @@ export default function CourtReservationClient({ sport }: { sport: 'padel' | 'fu
   const [loading, setLoading] = useState(true);
   const [selectedSlot, setSelectedSlot] = useState<SelectedSlot | null>(null);
   const [showPayment, setShowPayment] = useState(false);
+  const [receipt, setReceipt] = useState<File | null>(null);
   const { toast } = useToast();
 
   const courts = sport === 'padel' ? padelCourts : futbolCourts;
@@ -129,6 +130,7 @@ export default function CourtReservationClient({ sport }: { sport: 'padel' | 'fu
   const handleCloseDialog = () => {
     setSelectedSlot(null);
     setShowPayment(false);
+    setReceipt(null);
   }
 
   const handleConfirmReservation = () => {
@@ -290,14 +292,14 @@ export default function CourtReservationClient({ sport }: { sport: 'padel' | 'fu
                         <div className="grid w-full max-w-sm items-center gap-1.5 mb-6">
                             <Label htmlFor="picture">Subir Comprobante</Label>
                             <div className="flex w-full justify-center items-center">
-                                <Input id="picture" type="file" className="flex-grow" />
+                                <Input id="picture" type="file" className="flex-grow" onChange={(e) => setReceipt(e.target.files ? e.target.files[0] : null)} />
                                 <Button type="submit" size="icon" variant="outline" className="ml-2">
                                     <Upload className="h-4 w-4" />
                                 </Button>
                             </div>
                         </div>
 
-                        <Button type="button" className="w-full" size="lg" onClick={handleFinalize}>
+                        <Button type="button" className="w-full" size="lg" onClick={handleFinalize} disabled={!receipt}>
                             Finalizar Reserva
                         </Button>
                     </div>
