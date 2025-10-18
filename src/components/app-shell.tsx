@@ -11,7 +11,7 @@ import {
   GalleryHorizontal,
   Home,
   Menu,
-  Trophy,
+  User,
 } from "lucide-react";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -33,8 +33,8 @@ const userAvatar = PlaceHolderImages.find((p) => p.id === "user-avatar");
 const navItems = [
   { href: "/", label: "Inicio", icon: Home },
   { href: "/reservar", label: "Reservar", icon: CalendarDays },
-  { href: "/torneos", label: "Torneos", icon: Trophy },
   { href: "/galeria", label: "Galería", icon: GalleryHorizontal },
+  { href: "/perfil", label: "Perfil", icon: User },
 ];
 
 function PadelRacketIcon({className}: {className?: string}) {
@@ -76,7 +76,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     className="flex items-center gap-2 text-lg font-semibold"
                   >
                     <PadelRacketIcon className="invert-colors" />
-                    <span className="font-headline">BATA PÁDEL</span>
+                    <span className="font-headline hidden sm:inline">BATA PÁDEL</span>
                 </Link>
             </div>
 
