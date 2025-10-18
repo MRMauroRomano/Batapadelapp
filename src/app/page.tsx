@@ -66,7 +66,6 @@ const facilities = [
 
 export default function HomePage() {
   const heroImage = PlaceHolderImages.find((p) => p.id === "hero-background");
-  const locationImage = PlaceHolderImages.find((p) => p.id === "location-image");
 
 
   return (
@@ -178,15 +177,16 @@ export default function HomePage() {
                   </div>
               </div>
               <div className="order-1 lg:order-2 h-80 relative">
-                 {locationImage && (
-                  <Image 
-                    src={locationImage.imageUrl}
-                    alt={locationImage.description}
-                    fill
-                    className="object-cover rounded-xl shadow-lg"
-                    data-ai-hint={locationImage.imageHint}
-                  />
-                 )}
+                 <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3407.404533039644!2d-63.3394398243981!3d-31.65450117427926!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95cda8118b671a93%3A0xf5103c80a424e6a!2sBata%20Padel!5e0!3m2!1sen!2sar!4v1760813958043!5m2!1sen!2sar" 
+                    width="100%" 
+                    height="100%" 
+                    style={{ border: 0 }} 
+                    allowFullScreen={true}
+                    loading="lazy" 
+                    referrerPolicy="no-referrer-when-downgrade"
+                    className="rounded-xl shadow-lg"
+                 ></iframe>
               </div>
             </div>
           </div>
@@ -199,8 +199,8 @@ export default function HomePage() {
                 <PadelRacketIcon className="h-6 w-6 text-foreground invert-colors" />
                 <span className="font-headline text-lg font-semibold text-foreground">BATA PÁDEL</span>
             </div>
-            <span className="text-sm text-muted-foreground text-center order-3 md:order-2">&copy; {new Date().getFullYear()} Bata Pádel. Todos los derechos reservados.</span>
-            <div className="flex items-center gap-6 text-sm order-2 md:order-3">
+            <span className="text-sm text-muted-foreground text-center md:order-2 order-last">&copy; {new Date().getFullYear()} Bata Pádel. Todos los derechos reservados.</span>
+            <div className="flex items-center gap-6 text-sm">
                 <Link href="#" className="hover:text-primary transition-colors">Instagram</Link>
                 <Link href="#" className="hover:text-primary transition-colors">Políticas de Cancelación</Link>
             </div>
@@ -209,3 +209,5 @@ export default function HomePage() {
     </div>
   );
 }
+
+    
