@@ -76,7 +76,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     className="flex items-center gap-2 text-lg font-semibold"
                   >
                     <PadelRacketIcon className="invert-colors" />
-                    <span className="font-headline hidden sm:inline">BATA PÁDEL</span>
+                    <span className="font-headline">BATA PÁDEL</span>
                 </Link>
             </div>
 
