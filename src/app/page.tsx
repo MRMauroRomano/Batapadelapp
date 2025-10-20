@@ -45,7 +45,7 @@ const facilities = [
     {
         icon: <Trophy className="h-6 w-6 text-white"/>,
         title: "Torneos",
-        description: "Próximamente"
+        description: "Inscríbete y compite en nuestros torneos para todos los niveles."
     },
     {
         icon: <Coffee className="h-6 w-6 text-white"/>,
@@ -76,7 +76,7 @@ export default function HomePage() {
             src="https://img.freepik.com/fotos-premium/enfoque-selectivo-cuatro-pelotas-padel-cancha-padel-azul-cerca-red-concepto-deportes-raqueta_665346-48776.jpg"
             alt={heroImage.description}
             fill
-            className="object-cover blur-sm"
+            className="object-cover"
             data-ai-hint={heroImage.imageHint}
             priority
           />
@@ -142,7 +142,7 @@ export default function HomePage() {
                   Somos un club apasionado por el deporte, dedicado a ofrecer las mejores instalaciones y un ambiente amigable para todos nuestros miembros. Nuestra misión es fomentar la comunidad y el amor por el pádel y el fútbol.
                 </p>
                 <Button asChild className="mt-6">
-                  <Link href="#">
+                  <Link href="/login">
                     Únete a Nosotros <ArrowRight className="ml-2 h-4 w-4" />
                   </Link>
                 </Button>
@@ -209,5 +209,3 @@ export default function HomePage() {
     </div>
   );
 }
-
-    
