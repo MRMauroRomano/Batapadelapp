@@ -25,7 +25,10 @@ import { Badge } from "@/components/ui/badge";
 import { Star, Bell, Info, ChevronRight } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { useUser } from "@/firebase";
+import { useRouter } from "next/navigation";
+import { Skeleton } from "@/components/ui/skeleton";
 
 
 const userAvatar = PlaceHolderImages.find((p) => p.id === "user-avatar");
@@ -48,11 +51,44 @@ const SettingsItem = ({ children, isLast = false }: { children: React.ReactNode,
 )
 
 export default function PerfilPage() {
-
+    const { user, isUserLoading } = useUser();
+    const router = useRouter();
     const [notifications, setNotifications] = useState({
         reminders: true,
         promotions: false,
     });
+
+    useEffect(() => {
+        if (!isUserLoading && !user) {
+            router.push('/login?redirect=/perfil');
+        }
+    }, [isUserLoading, user, router]);
+
+    if (isUserLoading || !user) {
+        return (
+            <div className="p-4 sm:p-6 flex flex-col gap-8">
+                <div className="grid gap-6 lg:grid-cols-3">
+                    <Card className="lg:col-span-1 shadow-md rounded-lg self-start">
+                        <CardHeader className="flex flex-col items-center text-center p-6">
+                            <Skeleton className="w-24 h-24 rounded-full mb-4" />
+                            <Skeleton className="h-6 w-32" />
+                            <Skeleton className="h-4 w-40 mt-2" />
+                        </CardHeader>
+                        <CardContent className="text-center pt-0 p-6">
+                            <Skeleton className="h-4 w-48 mx-auto" />
+                        </CardContent>
+                        <CardFooter className="p-6 pt-0">
+                           <Skeleton className="h-10 w-full" />
+                        </CardFooter>
+                    </Card>
+                    <div className="lg:col-span-2 space-y-4">
+                        <Skeleton className="h-10 w-full rounded-md" />
+                        <Skeleton className="h-64 w-full rounded-lg" />
+                    </div>
+                </div>
+            </div>
+        );
+    }
 
   return (
     <div className="p-4 sm:p-6 flex flex-col gap-8">
@@ -60,18 +96,18 @@ export default function PerfilPage() {
         <Card className="lg:col-span-1 shadow-md rounded-lg self-start">
           <CardHeader className="flex flex-col items-center text-center p-6">
             <Avatar className="w-24 h-24 mb-4 border-2 border-primary">
-              <AvatarImage src={userAvatar?.imageUrl} data-ai-hint="person portrait" />
-              <AvatarFallback>JP</AvatarFallback>
+              <AvatarImage src={user.photoURL || userAvatar?.imageUrl} data-ai-hint="person portrait" />
+              <AvatarFallback>{user.displayName?.[0] || user.email?.[0].toUpperCase()}</AvatarFallback>
             </Avatar>
-            <CardTitle className="font-headline">Juan Pérez</CardTitle>
-            <CardDescription>juan.perez@email.com</CardDescription>
+            <CardTitle className="font-headline">{user.displayName || 'Usuario'}</CardTitle>
+            <CardDescription>{user.email}</CardDescription>
             <div className="flex items-center gap-2 mt-2">
               <Star className="w-4 h-4 text-yellow-400 fill-yellow-400" />
               <p className="text-sm text-muted-foreground">Nivel de Pádel: <span className="font-semibold text-foreground">4ta Categoría</span></p>
             </div>
           </CardHeader>
           <CardContent className="text-center pt-0 p-6">
-            <p className="text-sm text-muted-foreground">Miembro desde: 1 Enero, 2023</p>
+            <p className="text-sm text-muted-foreground">Miembro desde: {user.metadata.creationTime ? new Date(user.metadata.creationTime).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }) : 'N/A'}</p>
           </CardContent>
           <CardFooter className="p-6 pt-0">
              <Button variant="outline" className="w-full">Editar Perfil</Button>

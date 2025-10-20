@@ -10,8 +10,10 @@ import {
   CalendarDays,
   GalleryHorizontal,
   Home,
-  Menu,
   User,
+  LogIn,
+  LogOut,
+  Menu,
 } from "lucide-react";
 
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -27,6 +29,9 @@ import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Button } from "./ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "./ui/sheet";
 import { cn } from "@/lib/utils";
+import { useAuth, useUser } from "@/firebase";
+import { signOut } from "firebase/auth";
+import { Skeleton } from "./ui/skeleton";
 
 const userAvatar = PlaceHolderImages.find((p) => p.id === "user-avatar");
 
@@ -34,7 +39,7 @@ const navItems = [
   { href: "/", label: "Inicio", icon: Home },
   { href: "/reservar", label: "Reservar", icon: CalendarDays },
   { href: "/galeria", label: "Galería", icon: GalleryHorizontal },
-  { href: "/perfil", label: "Perfil", icon: User },
+  { href: "/perfil", label: "Perfil", icon: User, protected: true },
 ];
 
 function PadelRacketIcon({className}: {className?: string}) {
@@ -60,10 +65,18 @@ export const Container = ({ className, ...props }: React.HTMLAttributes<HTMLDivE
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const { user, isUserLoading } = useUser();
+  const auth = useAuth();
+
+  const handleLogout = () => {
+    signOut(auth);
+  };
 
   const handleLinkClick = () => {
     setIsMobileMenuOpen(false);
   };
+  
+  const visibleNavItems = navItems.filter(item => !item.protected || (item.protected && user));
 
   return (
     <div className="flex min-h-screen w-full flex-col">
@@ -82,7 +95,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
             {/* Center Section - Desktop Navigation */}
             <nav className="hidden flex-1 justify-center md:flex md:items-center md:gap-5 lg:gap-6">
-              {navItems.map((item) => (
+              {visibleNavItems.map((item) => (
                  <Link
                     key={item.href}
                     href={item.href}
@@ -116,7 +129,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                         <PadelRacketIcon className="invert-colors" />
                         <span className="font-headline">BATA PÁDEL</span>
                       </Link>
-                      {navItems.map((item) => (
+                      {visibleNavItems.map((item) => (
                         <Link
                             key={item.href}
                             href={item.href}
@@ -131,34 +144,47 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 </Sheet>
 
                 <div className="flex items-center gap-2 ml-4">
-                    <Button variant="ghost" size="icon" className="hidden md:inline-flex">
-                        <Bell className="h-5 w-5" />
-                        <span className="sr-only">Notificaciones</span>
-                    </Button>
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <Button variant="secondary" size="icon" className="rounded-full">
-                        <Avatar className="h-8 w-8">
-                          <AvatarImage src={userAvatar?.imageUrl} alt="User Avatar" data-ai-hint="person portrait" />
-                          <AvatarFallback>JP</AvatarFallback>
-                        </Avatar>
-                        <span className="sr-only">Toggle user menu</span>
+                  {isUserLoading ? (
+                    <Skeleton className="h-8 w-8 rounded-full" />
+                  ) : user ? (
+                    <>
+                      <Button variant="ghost" size="icon" className="hidden md:inline-flex">
+                          <Bell className="h-5 w-5" />
+                          <span className="sr-only">Notificaciones</span>
                       </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end">
-                      <DropdownMenuLabel>Mi Cuenta</DropdownMenuLabel>
-                      <DropdownMenuSeparator />
-                      <DropdownMenuItem asChild><Link href="/perfil">Perfil</Link></DropdownMenuItem>
-                      <DropdownMenuItem>Ajustes</DropdownMenuItem>
-                      <DropdownMenuSeparator />
-                      <DropdownMenuItem>Cerrar Sesión</DropdownMenuItem>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                          <Button variant="secondary" size="icon" className="rounded-full">
+                            <Avatar className="h-8 w-8">
+                              <AvatarImage src={user.photoURL || userAvatar?.imageUrl} alt="User Avatar" data-ai-hint="person portrait" />
+                              <AvatarFallback>{user.email?.[0].toUpperCase()}</AvatarFallback>
+                            </Avatar>
+                            <span className="sr-only">Toggle user menu</span>
+                          </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end">
+                          <DropdownMenuLabel>Mi Cuenta</DropdownMenuLabel>
+                          <DropdownMenuSeparator />
+                          <DropdownMenuItem asChild><Link href="/perfil">Perfil</Link></DropdownMenuItem>
+                          <DropdownMenuItem>Ajustes</DropdownMenuItem>
+                          <DropdownMenuSeparator />
+                          <DropdownMenuItem onClick={handleLogout}><LogOut className="mr-2"/>Cerrar Sesión</DropdownMenuItem>
+                        </DropdownMenuContent>
+                      </DropdownMenu>
+                    </>
+                  ) : (
+                     <Button asChild>
+                        <Link href="/login">
+                          <LogIn className="mr-2" />
+                          Ingresar
+                        </Link>
+                      </Button>
+                  )}
                 </div>
             </div>
         </div>
       </header>
-      <main className="flex flex-1 flex-col bg-background p-4 sm:p-6 lg:p-8">{children}</main>
+      <main className="flex flex-1 flex-col bg-background">{children}</main>
     </div>
   );
 }
