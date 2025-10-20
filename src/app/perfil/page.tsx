@@ -68,7 +68,11 @@ export default function PerfilPage() {
     }, [user, firestore]);
 
     const { data: userProfile, isLoading: isProfileLoading } = useDoc(userDocRef);
-    const { data: reservations, isLoading: reservationsLoading } = useCollection(userDocRef ? collection(firestore, 'users', user.uid, 'reservations') : null);
+    const reservationsCollection = useMemoFirebase(() => {
+        if (!user || !firestore) return null;
+        return collection(firestore, 'users', user.uid, 'reservations');
+    }, [user, firestore]);
+    const { data: reservations, isLoading: reservationsLoading } = useCollection(reservationsCollection);
 
 
     const [notifications, setNotifications] = useState({
@@ -413,3 +417,5 @@ export default function PerfilPage() {
     </>
   );
 }
+
+    
