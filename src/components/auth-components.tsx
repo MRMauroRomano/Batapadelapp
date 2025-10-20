@@ -18,7 +18,7 @@ import { FirebaseError } from "firebase/app";
 import { Alert, AlertDescription, AlertTitle } from "./ui/alert";
 import { AlertCircle, Eye, EyeOff } from "lucide-react";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select";
-import { setDocumentNonBlocking } from "@/firebase";
+import { setDocumentNonBlocking } from "@/firebase/non-blocking-updates";
 import { doc } from "firebase/firestore";
 import { useFirestore } from "@/firebase";
 
@@ -237,3 +237,5 @@ export const AuthForms = () => {
     </Tabs>
   );
 };
+
+    
