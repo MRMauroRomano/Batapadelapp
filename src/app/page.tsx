@@ -68,7 +68,7 @@ export default function HomePage() {
       <section className="relative h-[85vh] flex-1 bg-background">
         {heroImage && (
           <Image
-            src="https://img.freepik.com/fotos-premium/enfoque-selectivo-cuatro-pelotas-padel-cancha-padel-azul-cerca-red-concepto-deportes-raqueta_665346-48776.jpg"
+            src={heroImage.imageUrl}
             alt={heroImage.description}
             fill
             className="object-cover"
