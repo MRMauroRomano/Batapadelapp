@@ -1,3 +1,4 @@
+
 {
   "entities": {
     "User": {
@@ -22,6 +23,10 @@
         "phone": {
           "type": "string",
           "description": "User's phone number."
+        },
+        "padelLevel": {
+            "type": "string",
+            "description": "User's self-reported padel skill level."
         }
       },
       "required": [
@@ -292,6 +297,6 @@
         }
       }
     ],
-    "reasoning": "The Firestore structure is designed to ensure security, scalability, and ease of debugging, adhering to the core design principles of Authorization Independence, Clarity of Intent, DBAC (Database-Based Access Control), and QAPs (Rules are not Filters).  Authorization Independence is achieved through denormalization, specifically by including necessary authorization data directly within subcollections. Structural Segregation is used to keep documents with differing security needs separated into their own collections.  Access Modeling employs path-based ownership for user-specific data and membership maps where appropriate. These choices facilitate simple, robust security rules that are easy to understand and maintain.\n\nSpecifically:\n\n*   User data is stored in `/users/{userId}`, providing a clear path-based ownership model.\n*   Court data is stored in a flat `/courts` collection, and reservations are nested under the user and court to maintain a clear ownership hierarchy.  This enables straightforward security rules that check if the `request.auth.uid` matches the `userId` when creating a reservation or retrieving reservations related to a specific court.\n*   Tournament data is stored in a flat `/tournaments` collection. Tournament registrations are nested under both the user and the tournament.\n\nThis structure facilitates the following:\n\n*   Secure `list` operations (QAPs): The segregated structure ensures that listing operations are always performed on collections with consistent security requirements.\n*   Atomic operations: Denormalization eliminates the need for `get()` calls in security rules, enabling atomic creation and modification of related documents.\n*   Clear ownership: Path-based ownership and membership maps make it easy to determine who has access to specific documents.\n*   Simplified security rules: The structure allows for simple and direct security rules, reducing the risk of errors and vulnerabilities.\n"
+    "reasoning": "The Firestore structure is designed to ensure security, scalability, and ease of debugging, adhering to the core design principles of Authorization Independence, Clarity of Intent, DBAC (Database-Based Access Control), and QAPs (Rules are not Filters).  Authorization Independence is achieved through denormalization, specifically by including necessary authorization data directly within subcollections. Structural Segregation is used to keep documents with differing security needs separated into their own collections.  Access Modeling employs path-based ownership for user-specific data and membership maps where appropriate. These choices facilitate simple, robust security rules that are easy to understand and maintain.\\n\\nSpecifically:\\n\\n*   User data is stored in `/users/{userId}`, providing a clear path-based ownership model.\\n*   Court data is stored in a flat `/courts` collection, and reservations are nested under the user and court to maintain a clear ownership hierarchy.  This enables straightforward security rules that check if the `request.auth.uid` matches the `userId` when creating a reservation or retrieving reservations related to a specific court.\\n*   Tournament data is stored in a flat `/tournaments` collection. Tournament registrations are nested under both the user and the tournament.\\n\\nThis structure facilitates the following:\\n\\n*   Secure `list` operations (QAPs): The segregated structure ensures that listing operations are always performed on collections with consistent security requirements.\\n*   Atomic operations: Denormalization eliminates the need for `get()` calls in security rules, enabling atomic creation and modification of related documents.\\n*   Clear ownership: Path-based ownership and membership maps make it easy to determine who has access to specific documents.\\n*   Simplified security rules: The structure allows for simple and direct security rules, reducing the risk of errors and vulnerabilities.\\n"
   }
 }

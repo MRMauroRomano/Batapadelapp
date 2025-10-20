@@ -26,10 +26,11 @@ import { Star, Bell, Info, ChevronRight } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { useState, useEffect } from "react";
-import { useUser } from "@/firebase";
+import { useUser, useDoc, useFirestore } from "@/firebase";
 import { useRouter } from "next/navigation";
 import { Skeleton } from "@/components/ui/skeleton";
-
+import { doc } from "firebase/firestore";
+import { useMemoFirebase } from "@/firebase/provider";
 
 const userAvatar = PlaceHolderImages.find((p) => p.id === "user-avatar");
 
@@ -53,6 +54,15 @@ const SettingsItem = ({ children, isLast = false }: { children: React.ReactNode,
 export default function PerfilPage() {
     const { user, isUserLoading } = useUser();
     const router = useRouter();
+    const firestore = useFirestore();
+
+    const userDocRef = useMemoFirebase(() => {
+        if (!user || !firestore) return null;
+        return doc(firestore, 'users', user.uid);
+    }, [user, firestore]);
+
+    const { data: userProfile, isLoading: isProfileLoading } = useDoc(userDocRef);
+
     const [notifications, setNotifications] = useState({
         reminders: true,
         promotions: false,
@@ -64,7 +74,7 @@ export default function PerfilPage() {
         }
     }, [isUserLoading, user, router]);
 
-    if (isUserLoading || !user) {
+    if (isUserLoading || !user || isProfileLoading) {
         return (
             <div className="p-4 sm:p-6 flex flex-col gap-8">
                 <div className="grid gap-6 lg:grid-cols-3">
@@ -97,14 +107,16 @@ export default function PerfilPage() {
           <CardHeader className="flex flex-col items-center text-center p-6">
             <Avatar className="w-24 h-24 mb-4 border-2 border-primary">
               <AvatarImage src={user.photoURL || userAvatar?.imageUrl} data-ai-hint="person portrait" />
-              <AvatarFallback>{user.displayName?.[0] || user.email?.[0].toUpperCase()}</AvatarFallback>
+              <AvatarFallback>{userProfile?.name?.[0] || user.email?.[0].toUpperCase()}</AvatarFallback>
             </Avatar>
-            <CardTitle className="font-headline">{user.displayName || 'Usuario'}</CardTitle>
+            <CardTitle className="font-headline">{userProfile?.name || 'Usuario'}</CardTitle>
             <CardDescription>{user.email}</CardDescription>
-            <div className="flex items-center gap-2 mt-2">
-              <Star className="w-4 h-4 text-yellow-400 fill-yellow-400" />
-              <p className="text-sm text-muted-foreground">Nivel de Pádel: <span className="font-semibold text-foreground">4ta Categoría</span></p>
-            </div>
+            {userProfile?.padelLevel && (
+                <div className="flex items-center gap-2 mt-2">
+                <Star className="w-4 h-4 text-yellow-400 fill-yellow-400" />
+                <p className="text-sm text-muted-foreground">Nivel de Pádel: <span className="font-semibold text-foreground">{userProfile.padelLevel}</span></p>
+                </div>
+            )}
           </CardHeader>
           <CardContent className="text-center pt-0 p-6">
             <p className="text-sm text-muted-foreground">Miembro desde: {user.metadata.creationTime ? new Date(user.metadata.creationTime).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }) : 'N/A'}</p>
