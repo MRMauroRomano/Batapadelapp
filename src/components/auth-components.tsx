@@ -16,7 +16,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "./ui/tabs";
 import { Card, CardContent } from "./ui/card";
 import { FirebaseError } from "firebase/app";
 import { Alert, AlertDescription, AlertTitle } from "./ui/alert";
-import { AlertCircle } from "lucide-react";
+import { AlertCircle, Eye, EyeOff } from "lucide-react";
 
 export function PadelRacketIcon({ className }: { className?: string }) {
   return (
@@ -44,6 +44,8 @@ const AuthError = ({ error }: { error: FirebaseError | null }) => {
     message = "La contraseña debe tener al menos 6 caracteres.";
   } else if (error.code === "auth/invalid-email") {
     message = "El formato del correo electrónico no es válido.";
+  } else if (error.code === "auth/passwords-not-matching") {
+    message = "Las contraseñas no coinciden.";
   }
 
   return (
@@ -59,6 +61,7 @@ const AuthError = ({ error }: { error: FirebaseError | null }) => {
 const LoginForm = () => {
   const auth = useAuth();
   const [error, setError] = useState<FirebaseError | null>(null);
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -85,8 +88,11 @@ const LoginForm = () => {
 
       <div>
         <Label htmlFor="password">Contraseña</Label>
-        <div className="mt-2">
-          <Input id="password" name="password" type="password" required />
+        <div className="mt-2 relative">
+          <Input id="password" name="password" type={showPassword ? 'text' : 'password'} required />
+          <Button type="button" variant="ghost" size="icon" className="absolute top-0 right-0 h-full px-3" onClick={() => setShowPassword(!showPassword)}>
+            {showPassword ? <EyeOff /> : <Eye />}
+          </Button>
         </div>
       </div>
 
@@ -102,6 +108,8 @@ const LoginForm = () => {
 const RegisterForm = () => {
   const auth = useAuth();
   const [error, setError] = useState<FirebaseError | null>(null);
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -112,7 +120,7 @@ const RegisterForm = () => {
     const confirmPassword = formData.get("confirm-password") as string;
 
     if (password !== confirmPassword) {
-      setError({ code: "auth/passwords-not-matching" } as FirebaseError);
+      setError({ code: "auth/passwords-not-matching", name: 'FirebaseError', message: 'Passwords do not match' });
       return;
     }
     
@@ -135,15 +143,21 @@ const RegisterForm = () => {
 
       <div>
         <Label htmlFor="password-register">Contraseña</Label>
-        <div className="mt-2">
-          <Input id="password-register" name="password" type="password" required />
+        <div className="mt-2 relative">
+          <Input id="password-register" name="password" type={showPassword ? 'text' : 'password'} required />
+           <Button type="button" variant="ghost" size="icon" className="absolute top-0 right-0 h-full px-3" onClick={() => setShowPassword(!showPassword)}>
+            {showPassword ? <EyeOff /> : <Eye />}
+          </Button>
         </div>
       </div>
       
        <div>
         <Label htmlFor="confirm-password">Confirmar Contraseña</Label>
-        <div className="mt-2">
-          <Input id="confirm-password" name="confirm-password" type="password" required />
+        <div className="mt-2 relative">
+          <Input id="confirm-password" name="confirm-password" type={showConfirmPassword ? 'text' : 'password'} required />
+          <Button type="button" variant="ghost" size="icon" className="absolute top-0 right-0 h-full px-3" onClick={() => setShowConfirmPassword(!showConfirmPassword)}>
+            {showConfirmPassword ? <EyeOff /> : <Eye />}
+          </Button>
         </div>
       </div>
 
