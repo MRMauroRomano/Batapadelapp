@@ -22,7 +22,7 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Badge } from "@/components/ui/badge";
-import { Star, Bell, Info, ChevronRight } from "lucide-react";
+import { Star, Bell, Info, ChevronRight, Camera, Upload } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { useState, useEffect } from "react";
@@ -31,6 +31,11 @@ import { useRouter } from "next/navigation";
 import { Skeleton } from "@/components/ui/skeleton";
 import { doc } from "firebase/firestore";
 import { useMemoFirebase } from "@/firebase/provider";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import Image from "next/image";
+import { useToast } from "@/hooks/use-toast";
+
 
 const userAvatar = PlaceHolderImages.find((p) => p.id === "user-avatar");
 
@@ -55,6 +60,7 @@ export default function PerfilPage() {
     const { user, isUserLoading } = useUser();
     const router = useRouter();
     const firestore = useFirestore();
+    const { toast } = useToast();
 
     const userDocRef = useMemoFirebase(() => {
         if (!user || !firestore) return null;
@@ -67,12 +73,40 @@ export default function PerfilPage() {
         reminders: true,
         promotions: false,
     });
+    const [isPhotoDialogOpen, setIsPhotoDialogOpen] = useState(false);
+    const [selectedFile, setSelectedFile] = useState<File | null>(null);
+    const [previewUrl, setPreviewUrl] = useState<string | null>(null);
 
     useEffect(() => {
         if (!isUserLoading && !user) {
             router.push('/login?redirect=/perfil');
         }
     }, [isUserLoading, user, router]);
+
+    const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+        const file = event.target.files?.[0];
+        if (file) {
+            setSelectedFile(file);
+            const reader = new FileReader();
+            reader.onloadend = () => {
+                setPreviewUrl(reader.result as string);
+            };
+            reader.readAsDataURL(file);
+        }
+    };
+
+    const handleSavePhoto = () => {
+        // Here you would typically upload the file to Firebase Storage
+        // and then update the user's photoURL.
+        // For this demo, we'll just show a toast.
+        toast({
+            title: "¡Foto de perfil actualizada!",
+            description: "Tus cambios se han guardado (simulación).",
+        });
+        setIsPhotoDialogOpen(false);
+        setSelectedFile(null);
+        setPreviewUrl(null);
+    };
 
     if (isUserLoading || !user || isProfileLoading) {
         return (
@@ -101,14 +135,20 @@ export default function PerfilPage() {
     }
 
   return (
+    <>
     <div className="p-4 sm:p-6 flex flex-col gap-8">
       <div className="grid gap-6 lg:grid-cols-3">
         <Card className="lg:col-span-1 shadow-md rounded-lg self-start">
           <CardHeader className="flex flex-col items-center text-center p-6">
-            <Avatar className="w-24 h-24 mb-4 border-2 border-primary">
-              <AvatarImage src={user.photoURL || userAvatar?.imageUrl} data-ai-hint="person portrait" />
-              <AvatarFallback>{userProfile?.name?.[0] || user.email?.[0].toUpperCase()}</AvatarFallback>
-            </Avatar>
+             <div className="relative group">
+                <Avatar className="w-24 h-24 mb-4 border-2 border-primary">
+                  <AvatarImage src={previewUrl || user.photoURL || userAvatar?.imageUrl} data-ai-hint="person portrait" />
+                  <AvatarFallback>{userProfile?.name?.[0] || user.email?.[0].toUpperCase()}</AvatarFallback>
+                </Avatar>
+                <Button variant="outline" size="icon" className="absolute bottom-4 right-0 rounded-full h-8 w-8 bg-background/80 group-hover:bg-background transition-all" onClick={() => setIsPhotoDialogOpen(true)}>
+                    <Camera className="h-4 w-4"/>
+                </Button>
+            </div>
             <CardTitle className="font-headline">{userProfile?.name || 'Usuario'}</CardTitle>
             <CardDescription>{user.email}</CardDescription>
             {userProfile?.padelLevel && (
@@ -315,5 +355,26 @@ export default function PerfilPage() {
         </div>
       </div>
     </div>
+    <Dialog open={isPhotoDialogOpen} onOpenChange={setIsPhotoDialogOpen}>
+        <DialogContent>
+            <DialogHeader>
+                <DialogTitle>Cambiar Foto de Perfil</DialogTitle>
+            </DialogHeader>
+            <div className="flex flex-col items-center gap-4 py-4">
+                <Avatar className="w-32 h-32 border-2 border-primary">
+                    <AvatarImage src={previewUrl || user.photoURL || userAvatar?.imageUrl} />
+                    <AvatarFallback>{userProfile?.name?.[0] || user.email?.[0].toUpperCase()}</AvatarFallback>
+                </Avatar>
+                <Input type="file" accept="image/*" onChange={handleFileChange} />
+            </div>
+            <DialogFooter>
+                <Button variant="outline" onClick={() => setIsPhotoDialogOpen(false)}>Cancelar</Button>
+                <Button onClick={handleSavePhoto} disabled={!selectedFile}>Guardar Foto</Button>
+            </DialogFooter>
+        </DialogContent>
+    </Dialog>
+    </>
   );
 }
+
+    
