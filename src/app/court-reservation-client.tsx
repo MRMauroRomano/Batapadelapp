@@ -204,10 +204,6 @@ export default function CourtReservationClient({ sport }: { sport: 'padel' | 'fu
   const handleFinalize = () => {
     if (!selectedSlot || !user || !firestore) return;
 
-    // This is a simplified logic. In a real app, you'd upload the receipt to Firebase Storage,
-    // get the URL, and then save the reservation.
-    // For now, we save the reservation and simulate the upload.
-
     const [startTimeStr] = selectedSlot.time.split(' - ');
     const [hours, minutes] = startTimeStr.split(':').map(Number);
     
@@ -218,14 +214,13 @@ export default function CourtReservationClient({ sport }: { sport: 'padel' | 'fu
         userId: user.uid,
         courtId: selectedSlot.court,
         startTime: Timestamp.fromDate(reservationDate),
-        time: selectedSlot.time, // For easier display
+        time: selectedSlot.time, 
         status: 'confirmed',
-        paymentProof: 'simulated_receipt_url', // Placeholder
+        paymentProof: 'simulated_receipt_url', 
     };
 
     addDocumentNonBlocking(collection(firestore, 'reservations'), newReservation);
     
-    // Add to user's subcollection too for easy querying
     addDocumentNonBlocking(collection(firestore, 'users', user.uid, 'reservations'), newReservation);
 
     toast({
@@ -236,7 +231,8 @@ export default function CourtReservationClient({ sport }: { sport: 'padel' | 'fu
 
   const handleNotifyOwner = () => {
     if (!selectedSlot) return;
-    const message = `¡Hola! Acabo de hacer una reserva para el día ${formatSelectedDate(selectedSlot.date)} a las ${selectedSlot.time.split(' ')[0]}hs en la cancha ${selectedSlot.court}. Adjunté el comprobante de pago en la app. ¡Gracias!`;
+    const formattedDate = format(selectedSlot.date, "eeee dd 'de' MMMM", { locale: es });
+    const message = `¡Hola! Acabo de hacer una reserva para el día ${formattedDate} a las ${selectedSlot.time.split(' ')[0]}hs en la cancha ${selectedSlot.court}. Adjunté el comprobante de pago en la app. ¡Gracias!`;
     const whatsappUrl = `https://wa.me/3573501440?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, '_blank');
   };
@@ -263,16 +259,11 @@ export default function CourtReservationClient({ sport }: { sport: 'padel' | 'fu
       }
   };
 
-  const formatSelectedDate = (date: Date | null) => {
-    if (!date) return '';
-    return format(date, "eeee dd 'de' MMMM", { locale: es });
-  };
-  
   const [formattedDate, setFormattedDate] = useState('');
   
   useEffect(() => {
     if (selectedSlot?.date) {
-      setFormattedDate(formatSelectedDate(selectedSlot.date));
+      setFormattedDate(format(selectedSlot.date, "eeee dd 'de' MMMM", { locale: es }));
     }
   }, [selectedSlot?.date]);
 

@@ -107,9 +107,8 @@ export default function TorneosPage() {
             isVerified: false,
         };
         
-        // Add to a general registrations collection
         addDocumentNonBlocking(collection(firestore, 'tournaments', selectedTournament.id, 'registrations'), registrationData);
-        // Add to user's subcollection for easy querying
+        
         addDocumentNonBlocking(collection(firestore, 'users', user.uid, 'tournamentRegistrations'), registrationData);
 
         toast({
@@ -234,5 +233,4 @@ export default function TorneosPage() {
         </>
     );
 }
-
     

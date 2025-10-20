@@ -81,7 +81,7 @@ const ReservationsTable = () => {
         if (reservations) {
             const formattedReservations = reservations.map(r => ({
                 ...r,
-                reservationDate: r.date ? new Date(r.date.seconds * 1000).toLocaleDateString('es-ES') : 'N/A'
+                reservationDate: r.startTime ? new Date(r.startTime.seconds * 1000).toLocaleDateString('es-ES') : 'N/A'
             }));
             setClientReservations(formattedReservations);
         }
@@ -113,7 +113,7 @@ const ReservationsTable = () => {
                 {clientReservations && clientReservations.map((r) => (
                     <TableRow key={r.id}>
                         <TableCell className="font-medium">{r.userId}</TableCell>
-                        <TableCell>{r.court}</TableCell>
+                        <TableCell>{r.courtId}</TableCell>
                         <TableCell>{r.reservationDate}</TableCell>
                         <TableCell>{r.time}</TableCell>
                         <TableCell className="text-right">

@@ -63,7 +63,8 @@ export default function PerfilPage() {
     }, [user, firestore]);
 
     const { data: userProfile, isLoading: isProfileLoading } = useDoc(userDocRef);
-    const { data: reservations, isLoading: reservationsLoading } = useCollection(reservationsQuery);
+    const { data: reservations, isLoading: reservationsLoading } = useCollection(userDocRef ? collection(firestore, 'users', user.uid, 'reservations') : null);
+
 
     const [notifications, setNotifications] = useState({
         reminders: true,
@@ -395,5 +396,4 @@ export default function PerfilPage() {
     </>
   );
 }
-
     
