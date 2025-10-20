@@ -1,0 +1,297 @@
+{
+  "entities": {
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user of the Bata Pádel App.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user."
+        },
+        "name": {
+          "type": "string",
+          "description": "User's full name."
+        },
+        "email": {
+          "type": "string",
+          "description": "User's email address.",
+          "format": "email"
+        },
+        "phone": {
+          "type": "string",
+          "description": "User's phone number."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "email"
+      ]
+    },
+    "Court": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Court",
+      "type": "object",
+      "description": "Represents a pádel or fútbol court available for reservation.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the court."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the court (e.g., 'Pádel Court 1', 'Fútbol Court A')."
+        },
+        "type": {
+          "type": "string",
+          "description": "Type of court (e.g., 'pádel', 'fútbol')."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "type"
+      ]
+    },
+    "Reservation": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Reservation",
+      "type": "object",
+      "description": "Represents a court reservation made by a user.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the reservation."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N Reservation)"
+        },
+        "courtId": {
+          "type": "string",
+          "description": "Reference to Court. (Relationship: Court 1:N Reservation)"
+        },
+        "startTime": {
+          "type": "string",
+          "description": "Start time of the reservation.",
+          "format": "date-time"
+        },
+        "endTime": {
+          "type": "string",
+          "description": "End time of the reservation.",
+          "format": "date-time"
+        },
+        "status": {
+          "type": "string",
+          "description": "Status of the reservation (e.g., 'pending', 'confirmed', 'cancelled')."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "courtId",
+        "startTime",
+        "endTime",
+        "status"
+      ]
+    },
+    "Tournament": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Tournament",
+      "type": "object",
+      "description": "Represents a tournament that users can register for.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the tournament."
+        },
+        "name": {
+          "type": "string",
+          "description": "Name of the tournament."
+        },
+        "startDate": {
+          "type": "string",
+          "description": "Start date of the tournament.",
+          "format": "date-time"
+        },
+        "endDate": {
+          "type": "string",
+          "description": "End date of the tournament.",
+          "format": "date-time"
+        },
+        "location": {
+          "type": "string",
+          "description": "Location of the tournament."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "startDate",
+        "endDate",
+        "location"
+      ]
+    },
+    "TournamentRegistration": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "TournamentRegistration",
+      "type": "object",
+      "description": "Represents a user's registration for a tournament.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the tournament registration."
+        },
+        "tournamentId": {
+          "type": "string",
+          "description": "Reference to Tournament. (Relationship: Tournament 1:N TournamentRegistration)"
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to User. (Relationship: User 1:N TournamentRegistration)"
+        },
+        "preferredTime": {
+          "type": "string",
+          "description": "User's preferred time slot for the tournament."
+        },
+        "paymentProof": {
+          "type": "string",
+          "description": "Link or path to the payment proof uploaded by the user."
+        },
+        "isVerified": {
+          "type": "boolean",
+          "description": "Indicates whether the payment proof has been verified by an administrator."
+        }
+      },
+      "required": [
+        "id",
+        "tournamentId",
+        "userId",
+        "preferredTime",
+        "paymentProof",
+        "isVerified"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user profiles.  Uses path-based ownership for security.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/courts/{courtId}",
+        "definition": {
+          "entityName": "Court",
+          "schema": {
+            "$ref": "#/backend/entities/Court"
+          },
+          "description": "Stores court information.  No specific ownership; publicly accessible.",
+          "params": [
+            {
+              "name": "courtId",
+              "description": "The unique identifier of the court."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/reservations/{reservationId}",
+        "definition": {
+          "entityName": "Reservation",
+          "schema": {
+            "$ref": "#/backend/entities/Reservation"
+          },
+          "description": "Stores reservations made by a user. Path-based ownership: only the user or an admin can manage their reservations.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user making the reservation."
+            },
+            {
+              "name": "reservationId",
+              "description": "The unique identifier of the reservation."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/tournaments/{tournamentId}",
+        "definition": {
+          "entityName": "Tournament",
+          "schema": {
+            "$ref": "#/backend/entities/Tournament"
+          },
+          "description": "Stores tournament information. Publicly accessible for reading.",
+          "params": [
+            {
+              "name": "tournamentId",
+              "description": "The unique identifier of the tournament."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/tournaments/{tournamentId}/registrations/{registrationId}",
+        "definition": {
+          "entityName": "TournamentRegistration",
+          "schema": {
+            "$ref": "#/backend/entities/TournamentRegistration"
+          },
+          "description": "Stores tournament registrations. Nesting registrations under tournaments allows efficient querying of participants for a specific tournament.",
+          "params": [
+            {
+              "name": "tournamentId",
+              "description": "The unique identifier of the tournament."
+            },
+            {
+              "name": "registrationId",
+              "description": "The unique identifier of the registration."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/tournamentRegistrations/{registrationId}",
+        "definition": {
+          "entityName": "TournamentRegistration",
+          "schema": {
+            "$ref": "#/backend/entities/TournamentRegistration"
+          },
+          "description": "Stores tournament registrations. Nesting registrations under users allows efficient querying of all registrations for a specific user.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            },
+            {
+              "name": "registrationId",
+              "description": "The unique identifier of the registration."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to ensure security, scalability, and ease of debugging, adhering to the core design principles of Authorization Independence, Clarity of Intent, DBAC (Database-Based Access Control), and QAPs (Rules are not Filters).  Authorization Independence is achieved through denormalization, specifically by including necessary authorization data directly within subcollections. Structural Segregation is used to keep documents with differing security needs separated into their own collections.  Access Modeling employs path-based ownership for user-specific data and membership maps where appropriate. These choices facilitate simple, robust security rules that are easy to understand and maintain.\n\nSpecifically:\n\n*   User data is stored in `/users/{userId}`, providing a clear path-based ownership model.\n*   Court data is stored in a flat `/courts` collection, and reservations are nested under the user and court to maintain a clear ownership hierarchy.  This enables straightforward security rules that check if the `request.auth.uid` matches the `userId` when creating a reservation or retrieving reservations related to a specific court.\n*   Tournament data is stored in a flat `/tournaments` collection. Tournament registrations are nested under both the user and the tournament.\n\nThis structure facilitates the following:\n\n*   Secure `list` operations (QAPs): The segregated structure ensures that listing operations are always performed on collections with consistent security requirements.\n*   Atomic operations: Denormalization eliminates the need for `get()` calls in security rules, enabling atomic creation and modification of related documents.\n*   Clear ownership: Path-based ownership and membership maps make it easy to determine who has access to specific documents.\n*   Simplified security rules: The structure allows for simple and direct security rules, reducing the risk of errors and vulnerabilities.\n"
+  }
+}
