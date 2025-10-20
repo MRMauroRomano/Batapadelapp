@@ -26,29 +26,19 @@ import { Star, Bell, Info, ChevronRight, Camera, Upload } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { useState, useEffect } from "react";
-import { useUser, useDoc, useFirestore } from "@/firebase";
+import { useUser, useDoc, useFirestore, useCollection } from "@/firebase";
 import { useRouter } from "next/navigation";
 import { Skeleton } from "@/components/ui/skeleton";
-import { doc } from "firebase/firestore";
+import { doc, collection, query, orderBy, Timestamp } from "firebase/firestore";
 import { useMemoFirebase } from "@/firebase/provider";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import Image from "next/image";
 import { useToast } from "@/hooks/use-toast";
-
+import { format } from 'date-fns';
+import { es } from 'date-fns/locale';
 
 const userAvatar = PlaceHolderImages.find((p) => p.id === "user-avatar");
-
-const upcomingReservations = [
-  { id: 1, type: "Cancha", detail: "Pádel Central", date: "25 Jul, 2024", time: "18:00" },
-  { id: 2, type: "Torneo", detail: "Torneo de Verano", date: "15 Ago, 2024", time: "10:00" },
-];
-
-const historyReservations = [
-  { id: 3, type: "Cancha", detail: "Fútbol 5 A", date: "10 Jul, 2024", time: "20:00", status: "Completado" },
-  { id: 4, type: "Cancha", detail: "Pádel Rápido", date: "02 Jul, 2024", time: "18:00", status: "Completado" },
-  { id: 5, type: "Cancha", detail: "Pádel Rápido", date: "20 Jun, 2024", time: "18:00", status: "Cancelado" },
-];
 
 const SettingsItem = ({ children, isLast = false }: { children: React.ReactNode, isLast?: boolean }) => (
     <div className={`flex items-center justify-between p-4 ${!isLast && 'border-b'}`}>
@@ -67,7 +57,13 @@ export default function PerfilPage() {
         return doc(firestore, 'users', user.uid);
     }, [user, firestore]);
 
+    const reservationsQuery = useMemoFirebase(() => {
+        if (!user || !firestore) return null;
+        return query(collection(firestore, 'users', user.uid, 'reservations'), orderBy('startTime', 'desc'));
+    }, [user, firestore]);
+
     const { data: userProfile, isLoading: isProfileLoading } = useDoc(userDocRef);
+    const { data: reservations, isLoading: reservationsLoading } = useCollection(reservationsQuery);
 
     const [notifications, setNotifications] = useState({
         reminders: true,
@@ -82,6 +78,10 @@ export default function PerfilPage() {
             router.push('/login?redirect=/perfil');
         }
     }, [isUserLoading, user, router]);
+
+    const upcomingReservations = reservations?.filter(r => r.startTime.toDate() > new Date()) || [];
+    const historyReservations = reservations?.filter(r => r.startTime.toDate() <= new Date()) || [];
+
 
     const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         const file = event.target.files?.[0];
@@ -175,27 +175,27 @@ export default function PerfilPage() {
             <TabsContent value="upcoming" className="mt-4">
               <Card className="shadow-md rounded-lg">
                 <CardHeader>
-                  <CardTitle className="font-headline">Reservas</CardTitle>
+                  <CardTitle className="font-headline">Próximas Reservas</CardTitle>
                   <CardDescription>Tus reservas de canchas y torneos.</CardDescription>
                 </CardHeader>
                 <CardContent>
                   {/* Mobile View */}
                   <div className="space-y-4 md:hidden">
-                    {upcomingReservations.map((res) => (
+                    {reservationsLoading ? <Skeleton className="h-24 w-full" /> : 
+                    upcomingReservations.length > 0 ? upcomingReservations.map((res) => (
                       <Card key={res.id} className="p-4">
                         <div className="flex justify-between items-start">
                           <div>
-                            <p className="font-medium">{res.detail}</p>
-                            <p className="text-sm text-muted-foreground">{res.date} - {res.time}</p>
+                            <p className="font-medium">{res.courtId}</p>
+                            <p className="text-sm text-muted-foreground">{format(res.startTime.toDate(), "dd MMM, yyyy", { locale: es })} - {res.time}</p>
                           </div>
-                          <Badge variant="secondary">{res.type}</Badge>
+                          <Badge variant="secondary">Cancha</Badge>
                         </div>
                         <div className="mt-4">
                           <Button variant="destructive" size="sm" className="w-full">Cancelar</Button>
                         </div>
                       </Card>
-                    ))}
-                    {upcomingReservations.length === 0 && <p className="text-muted-foreground text-center">No tienes próximas reservas.</p>}
+                    )) : <p className="text-muted-foreground text-center">No tienes próximas reservas.</p>}
                   </div>
 
                   {/* Desktop View */}
@@ -211,12 +211,18 @@ export default function PerfilPage() {
                           </TableRow>
                         </TableHeader>
                         <TableBody>
-                          {upcomingReservations.length > 0 ? (
+                          {reservationsLoading ? (
+                            <TableRow>
+                                <TableCell colSpan={5} className="h-24 text-center">
+                                    <Skeleton className="h-8 w-1/2 mx-auto" />
+                                </TableCell>
+                            </TableRow>
+                          ) : upcomingReservations.length > 0 ? (
                             upcomingReservations.map((res) => (
                             <TableRow key={res.id}>
-                              <TableCell><Badge variant="secondary">{res.type}</Badge></TableCell>
-                              <TableCell className="font-medium">{res.detail}</TableCell>
-                              <TableCell>{res.date}</TableCell>
+                              <TableCell><Badge variant="secondary">Cancha</Badge></TableCell>
+                              <TableCell className="font-medium">{res.courtId}</TableCell>
+                              <TableCell>{format(res.startTime.toDate(), "dd MMM, yyyy", { locale: es })}</TableCell>
                               <TableCell>{res.time}</TableCell>
                               <TableCell className="text-right">
                                 <Button variant="destructive" size="sm">Cancelar</Button>
@@ -245,20 +251,20 @@ export default function PerfilPage() {
                 <CardContent>
                    {/* Mobile View */}
                   <div className="space-y-4 md:hidden">
-                    {historyReservations.map((res) => (
+                    {reservationsLoading ? <Skeleton className="h-24 w-full" /> :
+                    historyReservations.length > 0 ? historyReservations.map((res) => (
                       <Card key={res.id} className="p-4">
                         <div className="flex justify-between items-center">
                           <div>
-                            <p className="font-medium">{res.detail}</p>
-                            <p className="text-sm text-muted-foreground">{res.date}</p>
+                            <p className="font-medium">{res.courtId}</p>
+                            <p className="text-sm text-muted-foreground">{format(res.startTime.toDate(), "dd MMM, yyyy", { locale: es })}</p>
                           </div>
-                          <Badge variant={res.status === "Cancelado" ? "destructive" : "outline"}>
-                            {res.status}
+                          <Badge variant={res.status === "cancelled" ? "destructive" : "outline"}>
+                            {res.status === "cancelled" ? "Cancelado" : "Completado"}
                           </Badge>
                         </div>
                       </Card>
-                    ))}
-                    {historyReservations.length === 0 && <p className="text-muted-foreground text-center">No tienes reservas en tu historial.</p>}
+                    )) : <p className="text-muted-foreground text-center">No tienes reservas en tu historial.</p>}
                   </div>
 
                   {/* Desktop View */}
@@ -272,14 +278,20 @@ export default function PerfilPage() {
                         </TableRow>
                         </TableHeader>
                         <TableBody>
-                         {historyReservations.length > 0 ? (
+                         {reservationsLoading ? (
+                             <TableRow>
+                                <TableCell colSpan={3} className="h-24 text-center">
+                                    <Skeleton className="h-8 w-1/2 mx-auto" />
+                                </TableCell>
+                            </TableRow>
+                         ) : historyReservations.length > 0 ? (
                             historyReservations.map((res) => (
                                 <TableRow key={res.id}>
-                                <TableCell className="font-medium">{res.detail}</TableCell>
-                                <TableCell>{res.date}</TableCell>
+                                <TableCell className="font-medium">{res.courtId}</TableCell>
+                                <TableCell>{format(res.startTime.toDate(), "dd MMM, yyyy", { locale: es })}</TableCell>
                                 <TableCell className="text-right">
-                                    <Badge variant={res.status === "Cancelado" ? "destructive" : "outline"}>
-                                    {res.status}
+                                    <Badge variant={res.status === "cancelled" ? "destructive" : "outline"}>
+                                    {res.status === "cancelled" ? "Cancelado" : "Completado"}
                                     </Badge>
                                 </TableCell>
                                 </TableRow>

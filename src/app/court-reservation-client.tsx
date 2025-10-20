@@ -16,6 +16,10 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { useUser, useFirestore, useCollection, addDocumentNonBlocking } from "@/firebase";
+import { collection, query, where, Timestamp } from "firebase/firestore";
+import { useMemoFirebase } from "@/firebase/provider";
+import { Skeleton } from "@/components/ui/skeleton";
 
 
 const defaultTimeSlots = [
@@ -39,7 +43,7 @@ const futbolTimeSlots = [
 const padelCourts = ["CANCHA LAS MARGARITAS", "CANCHA ADCL"];
 const futbolCourts = ["CANCHA DE FUTBOL 5 ADCL"];
 
-type SlotStatus = 'available' | 'booked' | 'fixed';
+type SlotStatus = 'available' | 'booked';
 
 type Availability = {
   [court: string]: { [time: string]: SlotStatus };
@@ -97,15 +101,32 @@ function WhatsAppIcon(props: React.SVGProps<SVGSVGElement>) {
 export default function CourtReservationClient({ sport }: { sport: 'padel' | 'futbol' }) {
   const [date, setDate] = useState<Date | undefined>(undefined);
   const [availability, setAvailability] = useState<Availability>({});
-  const [loading, setLoading] = useState(true);
   const [selectedSlot, setSelectedSlot] = useState<SelectedSlot | null>(null);
   const [showPayment, setShowPayment] = useState(false);
   const [reservationConfirmed, setReservationConfirmed] = useState(false);
   const [receipt, setReceipt] = useState<File | null>(null);
   const { toast } = useToast();
   const router = useRouter();
+  const { user, isUserLoading } = useUser();
+  const firestore = useFirestore();
 
   const courts = sport === 'padel' ? padelCourts : futbolCourts;
+  
+  const reservationsQuery = useMemoFirebase(() => {
+    if (!firestore || !date) return null;
+    const startOfDay = new Date(date);
+    startOfDay.setHours(0, 0, 0, 0);
+    const endOfDay = new Date(date);
+    endOfDay.setHours(23, 59, 59, 999);
+    
+    return query(
+        collection(firestore, "reservations"),
+        where('startTime', '>=', Timestamp.fromDate(startOfDay)),
+        where('startTime', '<=', Timestamp.fromDate(endOfDay))
+    );
+  }, [firestore, date]);
+
+  const { data: reservations, isLoading: reservationsLoading } = useCollection(reservationsQuery);
   
   const getTimeSlotsForCourt = (courtName: string) => {
     if (courtName === "CANCHA LAS MARGARITAS") {
@@ -132,39 +153,37 @@ export default function CourtReservationClient({ sport }: { sport: 'padel' | 'fu
   };
 
   useEffect(() => {
-    // This will only run on the client, after initial hydration
     setDate(new Date());
-  }, []); // Empty dependency array ensures this runs once on mount
+  }, []);
 
   useEffect(() => {
     if (!date) return;
-    setLoading(true);
-    // Simulate fetching availability for the selected date
-    const timer = setTimeout(() => {
-      const newAvailability: Availability = {};
-      courts.forEach(court => {
+
+    const newAvailability: Availability = {};
+    courts.forEach(court => {
         newAvailability[court] = {};
         const timeSlots = getTimeSlotsForCourt(court);
         timeSlots.forEach(time => {
-            const random = Math.random();
-            if (random < 0.33) {
-                newAvailability[court][time] = 'fixed';
-            } else if (random < 0.66) {
-                newAvailability[court][time] = 'booked';
-            } else {
-                newAvailability[court][time] = 'available';
-            }
+            newAvailability[court][time] = 'available';
         });
-      });
-      setAvailability(newAvailability);
-      setLoading(false);
-    }, 300); // Simulate network delay
+    });
 
-    return () => clearTimeout(timer);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [date, sport]);
+    reservations?.forEach(reservation => {
+        const court = reservation.courtId;
+        const time = reservation.time;
+        if (newAvailability[court] && newAvailability[court][time]) {
+            newAvailability[court][time] = 'booked';
+        }
+    });
+
+    setAvailability(newAvailability);
+  }, [date, sport, reservations, courts]);
   
   const handleSlotClick = (court: string, time: string, status: SlotStatus) => {
+    if (!user && !isUserLoading) {
+        router.push('/login?redirect=/reservar');
+        return;
+    }
     if (status === 'available' && date) {
       setSelectedSlot({ court, time, date });
       setShowPayment(false);
@@ -183,6 +202,32 @@ export default function CourtReservationClient({ sport }: { sport: 'padel' | 'fu
   }
 
   const handleFinalize = () => {
+    if (!selectedSlot || !user || !firestore) return;
+
+    // This is a simplified logic. In a real app, you'd upload the receipt to Firebase Storage,
+    // get the URL, and then save the reservation.
+    // For now, we save the reservation and simulate the upload.
+
+    const [startTimeStr] = selectedSlot.time.split(' - ');
+    const [hours, minutes] = startTimeStr.split(':').map(Number);
+    
+    const reservationDate = new Date(selectedSlot.date);
+    reservationDate.setHours(hours, minutes, 0, 0);
+
+    const newReservation = {
+        userId: user.uid,
+        courtId: selectedSlot.court,
+        startTime: Timestamp.fromDate(reservationDate),
+        time: selectedSlot.time, // For easier display
+        status: 'confirmed',
+        paymentProof: 'simulated_receipt_url', // Placeholder
+    };
+
+    addDocumentNonBlocking(collection(firestore, 'reservations'), newReservation);
+    
+    // Add to user's subcollection too for easy querying
+    addDocumentNonBlocking(collection(firestore, 'users', user.uid, 'reservations'), newReservation);
+
     toast({
         description: "Su reserva ha sido registrada",
     });
@@ -202,8 +247,6 @@ export default function CourtReservationClient({ sport }: { sport: 'padel' | 'fu
         return 'default';
       case 'booked':
         return 'destructive';
-      case 'fixed':
-        return 'outline';
       default:
         return 'secondary';
     }
@@ -215,8 +258,6 @@ export default function CourtReservationClient({ sport }: { sport: 'padel' | 'fu
             return 'Disponible';
           case 'booked':
             return 'Reservado';
-          case 'fixed':
-            return 'Fijo';
           default:
             return 'No disponible';
       }
@@ -246,7 +287,7 @@ export default function CourtReservationClient({ sport }: { sport: 'padel' | 'fu
             </Card>
         </div>
         <div className="lg:col-span-2 space-y-6">
-            {loading ? (
+            {reservationsLoading ? (
                 Array.from({ length: courts.length }).map((_, i) => (
                     <Card key={i} className="shadow-md rounded-lg p-6 animate-pulse">
                         <div className="h-6 bg-muted-foreground/20 rounded w-1/3 mb-4"></div>
@@ -274,8 +315,7 @@ export default function CourtReservationClient({ sport }: { sport: 'padel' | 'fu
                             disabled={status !== 'available'}
                             className={cn("flex-col h-auto py-2", 
                                 status === 'available' ? 'bg-blue-400/80 hover:bg-blue-400 text-white' :
-                                status === 'booked' ? 'bg-red-500/80 hover:bg-red-500 text-white' : 
-                                status === 'fixed' ? 'bg-white text-black hover:bg-gray-200 border-border' : ''
+                                status === 'booked' ? 'bg-red-500/80 hover:bg-red-500 text-white line-through' : ''
                             )}
                             onClick={() => handleSlotClick(court, time, status)}
                         >
@@ -299,7 +339,7 @@ export default function CourtReservationClient({ sport }: { sport: 'padel' | 'fu
                 {reservationConfirmed && selectedSlot ? (
                     <div className="flex flex-col items-center text-center p-4">
                         <CheckCircle className="h-16 w-16 text-green-500 mb-4" />
-                        <h2 className="font-headline text-2xl font-bold">¡Reserva Confirmada! (Demo)</h2>
+                        <h2 className="font-headline text-2xl font-bold">¡Reserva Confirmada!</h2>
                         <p className="text-muted-foreground mt-2 mb-6">Tu reserva ha sido registrada exitosamente. ¡A jugar!</p>
                         
                         <Card className="w-full text-left p-4 bg-muted/50 mb-6">
