@@ -20,17 +20,6 @@ const UserTable = () => {
     const firestore = useFirestore();
     const usersCollection = useMemoFirebase(() => firestore ? collection(firestore, 'users') : null, [firestore]);
     const { data: users, isLoading } = useCollection(usersCollection);
-     const [clientUsers, setClientUsers] = useState<any[]>([]);
-
-    useEffect(() => {
-        if (users) {
-            const formattedUsers = users.map(u => ({
-                ...u,
-                creationDate: u.metadata?.creationTime ? new Date(u.metadata.creationTime).toLocaleDateString('es-ES') : 'N/A'
-            }));
-            setClientUsers(formattedUsers);
-        }
-    }, [users]);
 
     if (isLoading) {
         return (
@@ -48,16 +37,14 @@ const UserTable = () => {
                 <TableRow>
                     <TableHead>Nombre</TableHead>
                     <TableHead>Email</TableHead>
-                    <TableHead>Miembro desde</TableHead>
                     <TableHead className="text-right">Acciones</TableHead>
                 </TableRow>
             </TableHeader>
             <TableBody>
-                {clientUsers && clientUsers.map((u) => (
+                {users && users.map((u) => (
                     <TableRow key={u.id}>
                         <TableCell className="font-medium">{u.name || 'N/A'}</TableCell>
                         <TableCell>{u.email}</TableCell>
-                        <TableCell>{u.creationDate}</TableCell>
                         <TableCell className="text-right">
                             <Button variant="destructive" size="sm">Eliminar</Button>
                         </TableCell>
@@ -75,18 +62,6 @@ const ReservationsTable = () => {
       [firestore]
     );
     const { data: reservations, isLoading } = useCollection(reservationsQuery);
-    const [clientReservations, setClientReservations] = useState<any[]>([]);
-
-    useEffect(() => {
-        if (reservations) {
-            const formattedReservations = reservations.map(r => ({
-                ...r,
-                reservationDate: r.startTime ? new Date(r.startTime.seconds * 1000).toLocaleDateString('es-ES') : 'N/A'
-            }));
-            setClientReservations(formattedReservations);
-        }
-    }, [reservations]);
-
 
      if (isLoading) {
         return (
@@ -104,17 +79,15 @@ const ReservationsTable = () => {
                 <TableRow>
                     <TableHead>Usuario (ID)</TableHead>
                     <TableHead>Cancha</TableHead>
-                    <TableHead>Fecha</TableHead>
                     <TableHead>Hora</TableHead>
                     <TableHead className="text-right">Acciones</TableHead>
                 </TableRow>
             </TableHeader>
             <TableBody>
-                {clientReservations && clientReservations.map((r) => (
+                {reservations && reservations.map((r) => (
                     <TableRow key={r.id}>
                         <TableCell className="font-medium">{r.userId}</TableCell>
                         <TableCell>{r.courtId}</TableCell>
-                        <TableCell>{r.reservationDate}</TableCell>
                         <TableCell>{r.time}</TableCell>
                         <TableCell className="text-right">
                           <DropdownMenu>
@@ -172,5 +145,3 @@ export default function AdminClient() {
       </Tabs>
     );
 }
-
-    
