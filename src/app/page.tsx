@@ -43,11 +43,6 @@ const facilities = [
         description: "Disfruta de un partido de fútbol 5 en césped sintético de alta calidad."
     },
     {
-        icon: <Trophy className="h-6 w-6 text-white"/>,
-        title: "Torneos",
-        description: "Inscríbete y compite en nuestros torneos para todos los niveles."
-    },
-    {
         icon: <Coffee className="h-6 w-6 text-white"/>,
         title: "Bar y Cafetería",
         description: "Relájate después del partido con bebidas y snacks."
