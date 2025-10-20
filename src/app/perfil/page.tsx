@@ -22,14 +22,14 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { Badge } from "@/components/ui/badge";
-import { Star, Bell, Info, ChevronRight, Camera, Upload } from "lucide-react";
+import { Star, Bell, Info, ChevronRight, Camera } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { useState, useEffect } from "react";
 import { useUser, useDoc, useFirestore, useCollection } from "@/firebase";
 import { useRouter } from "next/navigation";
 import { Skeleton } from "@/components/ui/skeleton";
-import { doc, collection, query, orderBy, Timestamp } from "firebase/firestore";
+import { doc, collection, query, orderBy } from "firebase/firestore";
 import { useMemoFirebase } from "@/firebase/provider";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -46,6 +46,16 @@ const SettingsItem = ({ children, isLast = false }: { children: React.ReactNode,
     </div>
 )
 
+interface FormattedReservation {
+  id: string;
+  courtId: string;
+  startTime: Date;
+  formattedDate: string;
+  formattedTime: string;
+  status: string;
+}
+
+
 export default function PerfilPage() {
     const { user, isUserLoading } = useUser();
     const router = useRouter();
@@ -55,11 +65,6 @@ export default function PerfilPage() {
     const userDocRef = useMemoFirebase(() => {
         if (!user || !firestore) return null;
         return doc(firestore, 'users', user.uid);
-    }, [user, firestore]);
-
-    const reservationsQuery = useMemoFirebase(() => {
-        if (!user || !firestore) return null;
-        return query(collection(firestore, 'users', user.uid, 'reservations'), orderBy('startTime', 'desc'));
     }, [user, firestore]);
 
     const { data: userProfile, isLoading: isProfileLoading } = useDoc(userDocRef);
@@ -75,6 +80,10 @@ export default function PerfilPage() {
     const [previewUrl, setPreviewUrl] = useState<string | null>(null);
     const [creationDate, setCreationDate] = useState('');
 
+    const [upcomingReservations, setUpcomingReservations] = useState<FormattedReservation[]>([]);
+    const [historyReservations, setHistoryReservations] = useState<FormattedReservation[]>([]);
+
+
     useEffect(() => {
         if (!isUserLoading && !user) {
             router.push('/login?redirect=/perfil');
@@ -87,8 +96,24 @@ export default function PerfilPage() {
         }
     }, [user?.metadata.creationTime]);
 
-    const upcomingReservations = reservations?.filter(r => r.startTime.toDate() > new Date()) || [];
-    const historyReservations = reservations?.filter(r => r.startTime.toDate() <= new Date()) || [];
+    useEffect(() => {
+        if (reservations) {
+            const now = new Date();
+            const formatted = reservations.map(r => {
+                const startTime = r.startTime.toDate();
+                return {
+                    id: r.id,
+                    courtId: r.courtId,
+                    startTime: startTime,
+                    formattedDate: format(startTime, "dd MMM, yyyy", { locale: es }),
+                    formattedTime: r.time,
+                    status: r.status,
+                };
+            });
+            setUpcomingReservations(formatted.filter(r => r.startTime > now));
+            setHistoryReservations(formatted.filter(r => r.startTime <= now));
+        }
+    }, [reservations]);
 
 
     const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -195,7 +220,7 @@ export default function PerfilPage() {
                         <div className="flex justify-between items-start">
                           <div>
                             <p className="font-medium">{res.courtId}</p>
-                            <p className="text-sm text-muted-foreground">{format(res.startTime.toDate(), "dd MMM, yyyy", { locale: es })} - {res.time}</p>
+                            <p className="text-sm text-muted-foreground">{res.formattedDate} - {res.formattedTime}</p>
                           </div>
                           <Badge variant="secondary">Cancha</Badge>
                         </div>
@@ -230,8 +255,8 @@ export default function PerfilPage() {
                             <TableRow key={res.id}>
                               <TableCell><Badge variant="secondary">Cancha</Badge></TableCell>
                               <TableCell className="font-medium">{res.courtId}</TableCell>
-                              <TableCell>{format(res.startTime.toDate(), "dd MMM, yyyy", { locale: es })}</TableCell>
-                              <TableCell>{res.time}</TableCell>
+                              <TableCell>{res.formattedDate}</TableCell>
+                              <TableCell>{res.formattedTime}</TableCell>
                               <TableCell className="text-right">
                                 <Button variant="destructive" size="sm">Cancelar</Button>
                               </TableCell>
@@ -265,7 +290,7 @@ export default function PerfilPage() {
                         <div className="flex justify-between items-center">
                           <div>
                             <p className="font-medium">{res.courtId}</p>
-                            <p className="text-sm text-muted-foreground">{format(res.startTime.toDate(), "dd MMM, yyyy", { locale: es })}</p>
+                            <p className="text-sm text-muted-foreground">{res.formattedDate}</p>
                           </div>
                           <Badge variant={res.status === "cancelled" ? "destructive" : "outline"}>
                             {res.status === "cancelled" ? "Cancelado" : "Completado"}
@@ -296,7 +321,7 @@ export default function PerfilPage() {
                             historyReservations.map((res) => (
                                 <TableRow key={res.id}>
                                 <TableCell className="font-medium">{res.courtId}</TableCell>
-                                <TableCell>{format(res.startTime.toDate(), "dd MMM, yyyy", { locale: es })}</TableCell>
+                                <TableCell>{res.formattedDate}</TableCell>
                                 <TableCell className="text-right">
                                     <Badge variant={res.status === "cancelled" ? "destructive" : "outline"}>
                                     {res.status === "cancelled" ? "Cancelado" : "Completado"}
@@ -396,4 +421,5 @@ export default function PerfilPage() {
     </>
   );
 }
+
     
