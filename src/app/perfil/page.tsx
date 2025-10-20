@@ -98,11 +98,17 @@ export default function PerfilPage() {
             const now = new Date();
             const formatted = reservations.map(r => {
                 const startTime = r.startTime.toDate();
+                let formattedDate = '';
+                try {
+                    formattedDate = format(startTime, "dd MMM, yyyy", { locale: es });
+                } catch (e) {
+                    // console.error("Could not format date", e);
+                }
                 return {
                     id: r.id,
                     courtId: r.courtId,
                     startTime: startTime,
-                    formattedDate: format(startTime, "dd MMM, yyyy", { locale: es }),
+                    formattedDate: formattedDate,
                     formattedTime: r.time,
                     status: r.status,
                 };
@@ -149,7 +155,6 @@ export default function PerfilPage() {
                             <Skeleton className="h-4 w-40 mt-2" />
                         </CardHeader>
                         <CardContent className="text-center pt-0 p-6">
-                            <Skeleton className="h-4 w-48 mx-auto" />
                         </CardContent>
                         <CardFooter className="p-6 pt-0">
                            <Skeleton className="h-10 w-full" />
@@ -216,7 +221,7 @@ export default function PerfilPage() {
                         <div className="flex justify-between items-start">
                           <div>
                             <p className="font-medium">{res.courtId}</p>
-                            <p className="text-sm text-muted-foreground">{res.formattedDate} - {res.formattedTime}</p>
+                            <p className="text-sm text-muted-foreground">{res.formattedTime}</p>
                           </div>
                           <Badge variant="secondary">Cancha</Badge>
                         </div>
@@ -234,7 +239,6 @@ export default function PerfilPage() {
                           <TableRow>
                             <TableHead>Tipo</TableHead>
                             <TableHead>Detalle</TableHead>
-                            <TableHead>Fecha</TableHead>
                             <TableHead>Hora</TableHead>
                             <TableHead className="text-right">Acción</TableHead>
                           </TableRow>
@@ -242,7 +246,7 @@ export default function PerfilPage() {
                         <TableBody>
                           {reservationsLoading ? (
                             <TableRow>
-                                <TableCell colSpan={5} className="h-24 text-center">
+                                <TableCell colSpan={4} className="h-24 text-center">
                                     <Skeleton className="h-8 w-1/2 mx-auto" />
                                 </TableCell>
                             </TableRow>
@@ -251,7 +255,6 @@ export default function PerfilPage() {
                             <TableRow key={res.id}>
                               <TableCell><Badge variant="secondary">Cancha</Badge></TableCell>
                               <TableCell className="font-medium">{res.courtId}</TableCell>
-                              <TableCell>{res.formattedDate}</TableCell>
                               <TableCell>{res.formattedTime}</TableCell>
                               <TableCell className="text-right">
                                 <Button variant="destructive" size="sm">Cancelar</Button>
@@ -260,7 +263,7 @@ export default function PerfilPage() {
                           ))
                           ) : (
                             <TableRow>
-                                <TableCell colSpan={5} className="h-24 text-center">
+                                <TableCell colSpan={4} className="h-24 text-center">
                                     No tienes próximas reservas.
                                 </TableCell>
                             </TableRow>
@@ -391,26 +394,27 @@ export default function PerfilPage() {
                         </CardContent>
                      </Card>
                 </div>
-            </TabsContent>
+             </TabsContent>
           </Tabs>
         </div>
       </div>
     </div>
+    
     <Dialog open={isPhotoDialogOpen} onOpenChange={setIsPhotoDialogOpen}>
         <DialogContent>
             <DialogHeader>
-                <DialogTitle>Cambiar Foto de Perfil</DialogTitle>
+                <DialogTitle>Actualizar Foto de Perfil</DialogTitle>
             </DialogHeader>
             <div className="flex flex-col items-center gap-4 py-4">
-                <Avatar className="w-32 h-32 border-2 border-primary">
+                <Avatar className="w-32 h-32">
                     <AvatarImage src={previewUrl || user.photoURL || userAvatar?.imageUrl} />
                     <AvatarFallback>{userProfile?.name?.[0] || user.email?.[0].toUpperCase()}</AvatarFallback>
                 </Avatar>
-                <Input type="file" accept="image/*" onChange={handleFileChange} />
+                <Input type="file" onChange={handleFileChange} accept="image/*" />
             </div>
             <DialogFooter>
                 <Button variant="outline" onClick={() => setIsPhotoDialogOpen(false)}>Cancelar</Button>
-                <Button onClick={handleSavePhoto} disabled={!selectedFile}>Guardar Foto</Button>
+                <Button onClick={handleSavePhoto} disabled={!selectedFile}>Guardar</Button>
             </DialogFooter>
         </DialogContent>
     </Dialog>
