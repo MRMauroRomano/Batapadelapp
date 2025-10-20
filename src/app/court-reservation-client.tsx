@@ -263,9 +263,19 @@ export default function CourtReservationClient({ sport }: { sport: 'padel' | 'fu
       }
   };
 
-  const formatSelectedDate = (date: Date) => {
+  const formatSelectedDate = (date: Date | null) => {
+    if (!date) return '';
     return format(date, "eeee dd 'de' MMMM", { locale: es });
   };
+  
+  const [formattedDate, setFormattedDate] = useState('');
+  
+  useEffect(() => {
+    if (selectedSlot?.date) {
+      setFormattedDate(formatSelectedDate(selectedSlot.date));
+    }
+  }, [selectedSlot?.date]);
+
 
   return (
     <>
@@ -348,7 +358,7 @@ export default function CourtReservationClient({ sport }: { sport: 'padel' | 'fu
                             </CardHeader>
                             <CardContent className="space-y-2 p-2 text-sm">
                                 <p><span className="font-semibold">Cancha:</span> {selectedSlot.court}</p>
-                                <p><span className="font-semibold">Fecha:</span> {formatSelectedDate(selectedSlot.date)}</p>
+                                <p><span className="font-semibold">Fecha:</span> {formattedDate}</p>
                                 <p><span className="font-semibold">Hora:</span> {selectedSlot.time.split(' ')[0]}hs</p>
                             </CardContent>
                         </Card>
@@ -374,7 +384,7 @@ export default function CourtReservationClient({ sport }: { sport: 'padel' | 'fu
                         <div className="py-4 text-center">
                             {selectedSlot && (
                                 <>
-                                <p className="text-muted-foreground">{formatSelectedDate(selectedSlot.date)}</p>
+                                <p className="text-muted-foreground">{formattedDate}</p>
                                 <p className="text-lg font-bold mt-1">Hora: {selectedSlot.time.split(' ')[0]}</p>
                                 <p className="text-muted-foreground mt-1">Cancha: {selectedSlot.court}</p>
                                 </>

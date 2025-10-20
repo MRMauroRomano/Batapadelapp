@@ -72,12 +72,19 @@ export default function PerfilPage() {
     const [isPhotoDialogOpen, setIsPhotoDialogOpen] = useState(false);
     const [selectedFile, setSelectedFile] = useState<File | null>(null);
     const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+    const [creationDate, setCreationDate] = useState('');
 
     useEffect(() => {
         if (!isUserLoading && !user) {
             router.push('/login?redirect=/perfil');
         }
     }, [isUserLoading, user, router]);
+
+     useEffect(() => {
+        if (user?.metadata.creationTime) {
+            setCreationDate(new Date(user.metadata.creationTime).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }));
+        }
+    }, [user?.metadata.creationTime]);
 
     const upcomingReservations = reservations?.filter(r => r.startTime.toDate() > new Date()) || [];
     const historyReservations = reservations?.filter(r => r.startTime.toDate() <= new Date()) || [];
@@ -159,7 +166,7 @@ export default function PerfilPage() {
             )}
           </CardHeader>
           <CardContent className="text-center pt-0 p-6">
-            <p className="text-sm text-muted-foreground">Miembro desde: {user.metadata.creationTime ? new Date(user.metadata.creationTime).toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }) : 'N/A'}</p>
+            <p className="text-sm text-muted-foreground">Miembro desde: {creationDate || 'N/A'}</p>
           </CardContent>
           <CardFooter className="p-6 pt-0">
              <Button variant="outline" className="w-full">Editar Perfil</Button>
